@@ -263,7 +263,6 @@
     color: #09090f;
     text-decoration: none;
   }
-  .fine { margin: 2px 0 0; font-size: 12px; color: rgba(9, 9, 15, 0.45); }
 
   @media (min-width: 720px) {
     .lk { padding-top: 48px; }
