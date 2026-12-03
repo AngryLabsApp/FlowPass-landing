@@ -8,7 +8,7 @@
   import LogoMarquee from '$lib/components/home/LogoMarquee.svelte';
   import { siteConfig } from '$lib/config/site';
   import { googleRating } from '$lib/data/googleReviews';
-  import { Calendar, Sparkles, Tag, Star, Phone, Smartphone, ArrowUpRight } from '@lucide/svelte';
+  import { Calendar, Sparkles, Tag, Star, Phone, Smartphone, ArrowUpRight, Play } from '@lucide/svelte';
 
   const waMsg = encodeURIComponent('Hola 👋 Tengo una academia y quiero conocer FlowPass');
   const wa = [
@@ -16,8 +16,13 @@
     { country: 'México', flag: '/flags/mx.png', phone: siteConfig.phones.MX.formatted, href: `${siteConfig.phones.MX.whatsapp}?text=${waMsg}` }
   ];
 
+  // Video de presentación de la plataforma (YouTube @FlowPass). Se carga solo al tocar
+  // play: hasta entonces es una miniatura, así la página abre rápido con datos móviles.
+  const VIDEO_ID = 'F56Y1YbWGJs';
+  let playing = $state(false);
+
   const links = [
-    { href: '/', label: 'Mira cómo funciona', sub: 'Conoce la plataforma completa', icon: Sparkles },
+    { href: '/', label: 'Conoce la web', sub: 'Todo lo que hace FlowPass por tu academia', icon: Sparkles },
     { href: '/agenda', label: 'Agenda una videollamada', sub: 'Elige día y hora · 15 min', icon: Calendar },
     { href: '/#precios', label: 'Planes y precios', sub: 'Sin permanencia', icon: Tag },
     { href: '/#testimonios', label: 'Lo que dicen las academias', sub: `${googleRating.rating}.0 ★ en Google`, icon: Star },
@@ -70,6 +75,34 @@
       </div>
     </section>
 
+    <nav class="socials" aria-label="Redes sociales de FlowPass">
+      {#each socials as s}
+        <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} ${s.handle}`}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
+          <span>{s.label}</span>
+        </a>
+      {/each}
+    </nav>
+
+    <section class="video" aria-labelledby="video-title">
+      <p id="video-title" class="video-title"><Play size={14} strokeWidth={2.6} /> Mira cómo funciona</p>
+      <div class="player">
+        {#if playing}
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title="Presentación de la plataforma FlowPass"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        {:else}
+          <button class="poster" type="button" onclick={() => (playing = true)} aria-label="Reproducir el video de presentación de FlowPass">
+            <img src={`https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
+            <span class="play"><Play size={26} fill="currentColor" strokeWidth={0} /></span>
+          </button>
+        {/if}
+      </div>
+    </section>
+
     <nav class="list" aria-label="Enlaces de FlowPass">
       {#each links as l, i}
         <a
@@ -99,13 +132,6 @@
     <div class="logos"><LogoMarquee compact title="+50 academias ya ordenan su negocio con FlowPass" /></div>
 
     <footer>
-      <div class="socials">
-        {#each socials as s}
-          <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} ${s.handle}`}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
-          </a>
-        {/each}
-      </div>
       <a class="domain" href="/">flow-pass.com</a>
       <p class="fine">Automatiza, simplifica, fluye.</p>
     </footer>
@@ -200,6 +226,42 @@
   }
   .trust :global(.meta-badge) { min-height: 0; padding: 0; border: 0; color: rgba(255, 255, 255, 0.75); }
 
+  /* ---------- Video ---------- */
+  .video { margin-top: 14px; padding: 14px; border-radius: 24px; background: #09090f; }
+  .video-title {
+    margin: 2px 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Epoch', 'Syne', system-ui, sans-serif;
+    font-size: 18px;
+    color: #fff;
+  }
+  .video-title :global(svg) { color: #01f59e; }
+  .player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #13131a; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .poster { position: absolute; inset: 0; padding: 0; border: 0; cursor: pointer; background: none; }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(9, 9, 15, 0.55)); }
+  .play {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding-left: 4px;
+    border-radius: 50%;
+    color: #04150e;
+    background: #01f59e;
+    box-shadow: 0 0 0 10px rgba(1, 245, 158, 0.22);
+    transition: transform 0.15s ease;
+  }
+  .poster:hover .play { transform: scale(1.06); }
+
   /* ---------- Lista de enlaces ---------- */
   .list { margin-top: 14px; display: grid; gap: 8px; }
   .item {
@@ -267,21 +329,25 @@
   .logos :global(.mq-title) { text-align: center; font-size: 10.5px; }
 
   footer { margin-top: 26px; text-align: center; }
-  .socials { display: flex; justify-content: center; gap: 12px; }
+  .socials { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .socials a {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
     color: #fff;
+    text-decoration: none;
     background: #09090f;
     transition: color 0.15s ease, transform 0.15s ease;
   }
   .socials a:hover { color: #01f59e; transform: translateY(-2px); }
   .domain {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 0;
     font-family: 'Epoch', 'Syne', system-ui, sans-serif;
     font-size: 20px;
     color: #09090f;
