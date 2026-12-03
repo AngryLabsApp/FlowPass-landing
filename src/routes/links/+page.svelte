@@ -3,13 +3,14 @@
   // de Instagram y de cualquier material impreso. Va sin Navbar ni popups (ver +layout.svelte).
   // Usa el mismo lenguaje del hero de la home: tarjeta grafito + verde neón + titular en dos tonos.
   import logo from '$lib/assets/icons/logo-icon.svg';
+  import LogoMarquee from '$lib/components/home/LogoMarquee.svelte';
   import { siteConfig } from '$lib/config/site';
   import { Calendar, Sparkles, Tag, ArrowUpRight, Play } from '@lucide/svelte';
 
   const waMsg = encodeURIComponent('Hola 👋 Tengo una academia y quiero conocer FlowPass');
   const wa = [
-    { country: 'Perú', flag: '/flags/pe.png', phone: siteConfig.phones.PE.formatted, href: `${siteConfig.phones.PE.whatsapp}?text=${waMsg}` },
-    { country: 'México', flag: '/flags/mx.png', phone: siteConfig.phones.MX.formatted, href: `${siteConfig.phones.MX.whatsapp}?text=${waMsg}` }
+    { country: 'Perú', flag: '/flags/pe.png', href: `${siteConfig.phones.PE.whatsapp}?text=${waMsg}` },
+    { country: 'México', flag: '/flags/mx.png', href: `${siteConfig.phones.MX.whatsapp}?text=${waMsg}` }
   ];
 
   // Video de presentación de la plataforma (YouTube @FlowPass). Se carga solo al tocar
@@ -53,9 +54,8 @@
       <div class="wa">
         {#each wa as w}
           <a class="wa-btn" href={w.href} target="_blank" rel="noopener">
-            <img class="flag" src={w.flag} alt="" width="22" height="16" />
-            <span class="wa-txt"><b>{w.country}</b><small>{w.phone}</small></span>
-            <ArrowUpRight size={18} strokeWidth={2.4} />
+            <img class="flag" src={w.flag} alt="" width="20" height="14" />
+            <span class="wa-txt">WhatsApp {w.country}</span>
           </a>
         {/each}
       </div>
@@ -64,11 +64,12 @@
     <nav class="socials" aria-label="Redes sociales de FlowPass">
       {#each socials as s}
         <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} ${s.handle}`}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
-          <span>{s.label}</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
         </a>
       {/each}
     </nav>
+
+    <div class="logos"><LogoMarquee compact title="+50 academias ya usan FlowPass" /></div>
 
     <section class="video" aria-labelledby="video-title">
       <p id="video-title" class="video-title"><Play size={14} strokeWidth={2.6} /> Mira cómo funciona</p>
@@ -97,7 +98,7 @@
         >
           <span class="ico"><l.icon size={19} strokeWidth={2.1} /></span>
           <span class="txt"><b>{l.label}</b></span>
-          <ArrowUpRight size={18} class="arrow" />
+          <ArrowUpRight size={16} class="arrow" />
         </a>
       {/each}
     </nav>
@@ -112,7 +113,7 @@
   .lk {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 14px 12px 40px;
+    padding: 16px 16px 44px;
     color: #09090f;
     font-family: 'OktahNeue', 'Inter', system-ui, sans-serif;
     background:
@@ -126,7 +127,7 @@
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 26px 22px 22px;
+    padding: 26px 18px 20px;
     border-radius: 28px;
     color: #fff;
     background: #09090f;
@@ -153,12 +154,14 @@
   h1 span { display: block; color: #01f59e; }
 
   .wa-title { margin: 24px 0 10px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
-  .wa { display: grid; gap: 10px; }
+  .wa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .wa-btn {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 0 10px;
     border-radius: 999px;
     color: #04150e;
     text-decoration: none;
@@ -168,13 +171,15 @@
   .wa-btn:nth-child(2) { color: #09090f; background: #fff; }
   .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(1, 245, 158, 0.6); }
   .flag { flex: none; border-radius: 3px; object-fit: cover; }
-  .wa-txt { flex: 1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .wa-txt b { font-size: 16.5px; font-weight: 700; }
-  .wa-txt small { font-size: 13px; opacity: 0.7; }
+  .wa-txt { font-size: clamp(12.5px, 3.5vw, 14px); font-weight: 700; white-space: nowrap; }
 
+
+  /* ---------- Logos de clientes (prueba social sutil) ---------- */
+  .logos :global(.marquee) { margin-top: 28px; gap: 12px; }
+  .logos :global(.mq-title) { text-align: center; font-size: 10.5px; }
 
   /* ---------- Video ---------- */
-  .video { margin-top: 14px; padding: 14px; border-radius: 24px; background: #09090f; }
+  .video { margin-top: 32px; padding: 14px; border-radius: 24px; background: #09090f; }
   .video-title {
     margin: 2px 4px 12px;
     display: flex;
@@ -210,13 +215,13 @@
   .poster:hover .play { transform: scale(1.06); }
 
   /* ---------- Lista de enlaces ---------- */
-  .list { margin-top: 14px; display: grid; gap: 8px; }
+  .list { margin-top: 32px; display: grid; gap: 10px; }
   .item {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 14px 16px;
-    border-radius: 18px;
+    padding: 10px 14px;
+    border-radius: 16px;
     color: inherit;
     text-decoration: none;
     background: #fff;
@@ -228,33 +233,31 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     color: #00865a;
     background: rgba(1, 245, 158, 0.16);
   }
   .txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .txt b { font-size: 15.5px; font-weight: 600; }
+  .txt b { font-size: 14.5px; font-weight: 600; }
   .item :global(.arrow) { flex: none; color: rgba(9, 9, 15, 0.35); }
 
-  footer { margin-top: 26px; text-align: center; }
-  .socials { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  footer { margin-top: 36px; text-align: center; }
+  .socials { margin-top: 28px; display: flex; justify-content: center; gap: 14px; }
   .socials a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 48px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-    text-decoration: none;
-    background: #09090f;
-    transition: color 0.15s ease, transform 0.15s ease;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: #09090f;
+    background: #fff;
+    border: 1px solid rgba(9, 9, 15, 0.08);
+    box-shadow: 0 6px 16px -10px rgba(9, 9, 15, 0.35);
+    transition: color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
   }
-  .socials a:hover { color: #01f59e; transform: translateY(-2px); }
+  .socials a:hover { color: #531dd8; border-color: #01f59e; transform: translateY(-2px); }
   .domain {
     display: inline-block;
     margin-top: 0;
