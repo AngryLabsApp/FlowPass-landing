@@ -3,12 +3,8 @@
   // de Instagram y de cualquier material impreso. Va sin Navbar ni popups (ver +layout.svelte).
   // Usa el mismo lenguaje del hero de la home: tarjeta grafito + verde neón + titular en dos tonos.
   import logo from '$lib/assets/icons/logo-icon.svg';
-  import phoneShot from '$lib/assets/images/home/portal-inicio.webp';
-  import MetaBadge from '$lib/components/MetaBadge.svelte';
-  import LogoMarquee from '$lib/components/home/LogoMarquee.svelte';
   import { siteConfig } from '$lib/config/site';
-  import { googleRating } from '$lib/data/googleReviews';
-  import { Calendar, Sparkles, Tag, Star, Phone, Smartphone, ArrowUpRight, Play } from '@lucide/svelte';
+  import { Calendar, Sparkles, Tag, ArrowUpRight, Play } from '@lucide/svelte';
 
   const waMsg = encodeURIComponent('Hola 👋 Tengo una academia y quiero conocer FlowPass');
   const wa = [
@@ -22,12 +18,9 @@
   let playing = $state(false);
 
   const links = [
-    { href: '/', label: 'Conoce la web', sub: 'Todo lo que hace FlowPass por tu academia', icon: Sparkles },
-    { href: '/agenda', label: 'Agenda una videollamada', sub: 'Elige día y hora · 15 min', icon: Calendar },
-    { href: '/#precios', label: 'Planes y precios', sub: 'Sin permanencia', icon: Tag },
-    { href: '/#testimonios', label: 'Lo que dicen las academias', sub: `${googleRating.rating}.0 ★ en Google`, icon: Star },
-    { href: '/te-llamamos', label: 'Prefiero que me llamen', sub: 'Déjanos tus datos', icon: Phone },
-    { href: siteConfig.playStore, label: 'Descarga la app', sub: 'Google Play', icon: Smartphone, external: true }
+    { href: '/', label: 'Conoce la web', icon: Sparkles },
+    { href: '/agenda', label: 'Agenda una videollamada', icon: Calendar },
+    { href: '/#precios', label: 'Planes y precios', icon: Tag }
   ];
 
   const socials = [
@@ -54,11 +47,9 @@
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <img class="logo" src={logo} alt="FlowPass" width="1042" height="332" />
-      <p class="eyebrow">Academias · Gimnasios · Estudios</p>
       <h1>Tú enfócate en tu negocio. <span>Nosotros, en la operación.</span></h1>
-      <p class="lede">Cobrar, recordar, anotar asistencias y emitir comprobantes. FlowPass lo hace por ti.</p>
 
-      <p class="wa-title">Agenda tu demo gratis por WhatsApp</p>
+      <p class="wa-title">Agenda tu demo gratis</p>
       <div class="wa">
         {#each wa as w}
           <a class="wa-btn" href={w.href} target="_blank" rel="noopener">
@@ -67,11 +58,6 @@
             <ArrowUpRight size={18} strokeWidth={2.4} />
           </a>
         {/each}
-      </div>
-
-      <div class="trust">
-        <span>Sin permanencia · Soporte 1 a 1</span>
-        <MetaBadge inline />
       </div>
     </section>
 
@@ -104,36 +90,20 @@
     </section>
 
     <nav class="list" aria-label="Enlaces de FlowPass">
-      {#each links as l, i}
+      {#each links as l}
         <a
           class="item"
-          class:first={i === 0}
           href={l.href}
-          target={l.external ? '_blank' : undefined}
-          rel={l.external ? 'noopener' : undefined}
         >
           <span class="ico"><l.icon size={19} strokeWidth={2.1} /></span>
-          <span class="txt"><b>{l.label}</b><small>{l.sub}</small></span>
+          <span class="txt"><b>{l.label}</b></span>
           <ArrowUpRight size={18} class="arrow" />
         </a>
       {/each}
     </nav>
 
-    <section class="peek">
-      <div class="peek-copy">
-        <p class="eyebrow dark">Portal de alumnos</p>
-        <p class="peek-h">Tus alumnos marcan asistencia, ven su plan y pagan <span>desde su celular.</span></p>
-      </div>
-      <figure class="phone" aria-hidden="true">
-        <img src={phoneShot} alt="" width="710" height="1538" loading="lazy" />
-      </figure>
-    </section>
-
-    <div class="logos"><LogoMarquee compact title="+50 academias ya ordenan su negocio con FlowPass" /></div>
-
     <footer>
       <a class="domain" href="/">flow-pass.com</a>
-      <p class="fine">Automatiza, simplifica, fluye.</p>
     </footer>
   </div>
 </div>
@@ -173,24 +143,14 @@
   }
   .hero > :not(.hero-glow) { position: relative; }
   .logo { display: block; width: 132px; height: auto; }
-  .eyebrow {
-    margin: 26px 0 0;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.62);
-  }
-  .eyebrow.dark { margin: 0; color: #531dd8; }
   h1 {
-    margin: 10px 0 0;
+    margin: 24px 0 0;
     font-family: 'Epoch', 'Syne', system-ui, sans-serif;
-    font-size: clamp(30px, 8.6vw, 40px);
+    font-size: clamp(26px, 7.4vw, 34px);
     line-height: 1.04;
     letter-spacing: -0.02em;
   }
   h1 span { display: block; color: #01f59e; }
-  .lede { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); max-width: 34ch; }
 
   .wa-title { margin: 24px 0 10px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
   .wa { display: grid; gap: 10px; }
@@ -212,19 +172,6 @@
   .wa-txt b { font-size: 16.5px; font-weight: 700; }
   .wa-txt small { font-size: 13px; opacity: 0.7; }
 
-  .trust {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.55);
-  }
-  .trust :global(.meta-badge) { min-height: 0; padding: 0; border: 0; color: rgba(255, 255, 255, 0.75); }
 
   /* ---------- Video ---------- */
   .video { margin-top: 14px; padding: 14px; border-radius: 24px; background: #09090f; }
@@ -277,8 +224,6 @@
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .item:hover { transform: translateY(-1px); border-color: #01f59e; }
-  .item.first { background: #e4ddfe; border-color: transparent; }
-  .item.first .ico { color: #fff; background: #531dd8; }
   .ico {
     flex: none;
     display: grid;
@@ -291,42 +236,7 @@
   }
   .txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .txt b { font-size: 15.5px; font-weight: 600; }
-  .txt small { font-size: 12.5px; color: rgba(9, 9, 15, 0.55); }
   .item :global(.arrow) { flex: none; color: rgba(9, 9, 15, 0.35); }
-
-  /* ---------- Vistazo al portal ---------- */
-  .peek {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: 1fr 120px;
-    align-items: center;
-    gap: 10px;
-    padding: 20px 0 0 20px;
-    border-radius: 24px;
-    overflow: hidden;
-    background: linear-gradient(160deg, #e4ddfe 0%, #f3f0ff 100%);
-  }
-  .peek-copy { padding-bottom: 20px; }
-  .peek-h {
-    margin: 8px 0 0;
-    font-family: 'Epoch', 'Syne', system-ui, sans-serif;
-    font-size: 19px;
-    line-height: 1.15;
-  }
-  .peek-h span { color: #531dd8; }
-  .phone {
-    margin: 0;
-    align-self: end;
-    padding: 5px 5px 0;
-    border-radius: 22px 22px 0 0;
-    background: #09090f;
-    height: 190px;
-    overflow: hidden;
-  }
-  .phone img { display: block; width: 100%; height: auto; border-radius: 17px 17px 0 0; }
-
-  .logos :global(.marquee) { margin-top: 24px; }
-  .logos :global(.mq-title) { text-align: center; font-size: 10.5px; }
 
   footer { margin-top: 26px; text-align: center; }
   .socials { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
