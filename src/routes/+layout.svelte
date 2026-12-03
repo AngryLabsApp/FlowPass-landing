@@ -13,6 +13,11 @@
 
   // Rutas donde el toast de instalación PWA NO debe aparecer (formularios, etc.).
   const HIDE_INSTALL_TOAST_ROUTES = ['/agenda', '/registro', '/registro/confirmado'];
+
+  // Páginas independientes (destino del QR impreso y de la bio de redes): sin Navbar
+  // ni popups, para que se vean como una tarjeta de enlaces y no como el sitio completo.
+  const STANDALONE_ROUTES = ['/links', '/qr'];
+  const standalone = $derived(STANDALONE_ROUTES.includes($page.url.pathname.replace(/\/$/, '')));
 </script>
 
 <svelte:head>
@@ -20,10 +25,12 @@
 </svelte:head>
 
 <!-- Navbar fijo -->
-<Navbar />
+{#if !standalone}
+  <Navbar />
+{/if}
 <GoogleAnalytics />
 <MetaPixel />
-{#if !HIDE_INSTALL_TOAST_ROUTES.includes($page.url.pathname)}
+{#if !standalone && !HIDE_INSTALL_TOAST_ROUTES.includes($page.url.pathname)}
   <InstallPromptToast />
 {/if}
 
