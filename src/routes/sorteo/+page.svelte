@@ -311,11 +311,11 @@
 
   .err { margin: 0; font-size: 13.5px; color: #e0475b; }
   .btn {
-    min-height: 50px;
+    min-height: 42px;
     border: 0;
     border-radius: 999px;
     font: inherit;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
     color: #06231a;
     background: var(--mint);
@@ -324,7 +324,7 @@
   }
   .btn:hover:not(:disabled) { transform: translateY(-2px); }
   .btn:disabled { opacity: 0.6; cursor: wait; }
-  .btn.ghost { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost { min-height: 36px; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
 
   .done { margin-top: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .link { align-self: center; font-size: 15px; font-weight: 600; color: var(--violet); }
