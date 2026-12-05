@@ -50,6 +50,13 @@
   <div class="logos"><LogoMarquee compact title="Más de 50 academias ya usan FlowPass" /></div>
 
   <main class="col">
+    <!-- Sorteo del evento del momento: se quita borrando este enlace -->
+    <a class="raffle" href="/sorteo">
+      <span class="raffle-ico" aria-hidden="true">🏐</span>
+      <span class="raffle-txt"><strong>Participa en el sorteo</strong><small>Regístrate en 1 minuto</small></span>
+      <ArrowUpRight size={20} strokeWidth={2.2} />
+    </a>
+
     <!-- El pase -->
     <section class="pass" aria-labelledby="pass-title">
       <img class="pass-logo" src={logo} alt="FlowPass" width="1042" height="332" />
@@ -199,6 +206,36 @@
   .wa-btn:hover { transform: translateY(-2px); }
   .flag { flex: none; border-radius: 3px; object-fit: cover; }
 
+  /* ---------- Botón del sorteo ---------- */
+  .raffle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--mint), 0 14px 30px -22px rgba(1, 160, 104, 0.9);
+    transition: transform 0.15s ease;
+  }
+  .raffle:hover { transform: translateY(-2px); }
+  .raffle-ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 22px;
+    background: rgba(1, 245, 158, 0.22);
+  }
+  .raffle-txt { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+  .raffle-txt strong { font-size: 16px; }
+  .raffle-txt small { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .raffle :global(svg) { color: var(--violet); }
+
   /* ---------- Redes ---------- */
   .socials { margin-top: 22px; display: flex; justify-content: center; align-items: center; gap: 4px; }
   .follow { margin-right: 6px; font-size: 13.5px; color: var(--muted); }
@@ -302,7 +339,7 @@
   button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 999px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .wa-btn, .socials a, .list a, .play { transition: none; }
+    .wa-btn, .socials a, .list a, .play, .raffle { transition: none; }
   }
   @media (max-width: 340px) {
     .lk { padding-inline: 14px; }

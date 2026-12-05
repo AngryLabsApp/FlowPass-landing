@@ -16,7 +16,7 @@
 
   // Páginas independientes (destino del QR impreso y de la bio de redes): sin Navbar
   // ni popups, para que se vean como una tarjeta de enlaces y no como el sitio completo.
-  const STANDALONE_ROUTES = ['/links', '/qr'];
+  const STANDALONE_ROUTES = ['/links', '/qr', '/sorteo'];
   const standalone = $derived(STANDALONE_ROUTES.includes($page.url.pathname.replace(/\/$/, '')));
 </script>
 

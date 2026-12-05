@@ -36,4 +36,5 @@ jobs:
           PUBLIC_META_PIXEL_ID: ""
           PUBLIC_N8N_LEADS_WEBHOOK: https://example.com/webhook/leads
           PUBLIC_N8N_SUPPORT_WEBHOOK: https://example.com/webhook/soporte
+          PUBLIC_N8N_SORTEO_WEBHOOK: https://example.com/webhook/sorteo
 
