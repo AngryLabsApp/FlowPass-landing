@@ -100,7 +100,7 @@
         <img class="pass-logo" src={logo} alt="FlowPass" width="1042" height="332" />
         <span class="tag">🏐 Sorteo</span>
       </div>
-      <h1 id="title">{status === 'success' ? '¡Ya estás participando!' : 'Participa en el sorteo'}</h1>
+      <h1 id="title">{status === 'success' ? '¡Felicitaciones, ya estás participando!' : 'Participa en el sorteo'}</h1>
       <p class="pass-sub">
         {#if status === 'success'}
           Mucha suerte, {nombre.trim() || 'campeón'}. Si ganas te escribimos al WhatsApp.
@@ -114,6 +114,14 @@
 
     {#if status === 'success'}
       <div class="done">
+        <!-- Resumen: lo que quedó registrado, para que el equipo del stand lo vea en la pantalla -->
+        <dl class="card summary">
+          <div><dt>Participante</dt><dd>{nombre.trim()} {apellido.trim()}</dd></div>
+          <div><dt>Celular</dt><dd>{telOk?.formatInternational() ?? telefono}</dd></div>
+          <div><dt>Academia</dt><dd>{academia.trim()}</dd></div>
+          <div><dt>Coach o dueño</dt><dd>{coach.trim()}</dd></div>
+          <div><dt>Celular del coach</dt><dd>{coachTelOk?.formatInternational() ?? coachTelefono}</dd></div>
+        </dl>
         <button type="button" class="btn ghost" onclick={otro}>Registrar a otro jugador</button>
         <a class="link" href="/links">Conoce FlowPass</a>
       </div>
@@ -328,6 +336,11 @@
   .btn:disabled { opacity: 0.6; cursor: wait; }
   .btn.ghost { min-height: 36px; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
 
+  .summary { margin: 0; gap: 0; padding: 6px 16px; }
+  .summary div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .summary div:last-child { border-bottom: 0; }
+  .summary dt { font-size: 13px; color: var(--muted); }
+  .summary dd { margin: 0; font-size: 14px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
   .done { margin-top: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .link { align-self: center; font-size: 15px; font-weight: 600; color: var(--violet); }
   .domain {
