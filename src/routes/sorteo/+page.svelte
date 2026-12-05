@@ -253,23 +253,23 @@
   /* Formulario */
   .card {
     margin-top: 16px;
-    padding: 20px 18px;
+    padding: 18px 16px;
     border-radius: 20px;
     background: #fff;
     box-shadow: 0 14px 34px -26px rgba(22, 18, 58, 0.5);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
-  fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 12px; }
-  legend { margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--violet); }
+  fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px; }
+  legend { margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--violet); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  label { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
   input:not([type='checkbox']) {
-    min-height: 46px;
-    padding: 0 14px;
+    min-height: 40px;
+    padding: 0 12px;
     border: 1.5px solid var(--line);
-    border-radius: 12px;
+    border-radius: 10px;
     font: inherit;
     font-size: 16px; /* 16px evita el zoom automático en iPhone */
     font-weight: 500;
