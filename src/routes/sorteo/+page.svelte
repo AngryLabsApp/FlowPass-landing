@@ -284,7 +284,28 @@
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
   .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--muted); }
-  .check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--violet); flex: none; }
+  /* Casilla propia: la global del sitio la pintaba como un cuadro gris relleno */
+  .check input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid rgba(83, 29, 216, 0.45);
+    border-radius: 7px;
+    background: #fff center / 14px no-repeat;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .check input:checked {
+    border-color: var(--violet);
+    background-color: var(--violet);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  }
+  .check input:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .check.bad input { border-color: #e0475b; }
+  .check { cursor: pointer; }
   .check.bad span { color: #e0475b; }
   .check a { color: var(--violet); }
 
@@ -320,5 +341,5 @@
     .sr { padding-inline: 14px; }
     .row { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .check input { transition: none; } }
 </style>
