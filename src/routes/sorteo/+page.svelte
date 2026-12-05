@@ -1,0 +1,324 @@
+<script lang="ts">
+  // Formulario del sorteo en eventos (campeonatos, ferias). Se entra desde el botón de /links.
+  // Pide lo mínimo para que se llene en menos de un minuto parado en la cancha:
+  // datos del participante + datos de su academia (coach o dueño), que son posibles clientes.
+  // Va a su propio webhook de n8n (PUBLIC_N8N_SORTEO_WEBHOOK) y a su propia tabla
+  // (`sorteo_participantes`, ver docs/sql/sorteo-participantes.sql), no se mezcla con los leads.
+  // Para un evento nuevo basta cambiar EVENTO, FECHAS y PREMIO.
+  // Muchos participantes son menores (sub 15 / sub 17): el texto de aceptación incluye a su coach o papás.
+  import { env } from '$env/dynamic/public';
+  import { parsePhoneNumberFromString } from 'libphonenumber-js';
+  import logo from '$lib/assets/icons/logo-icon.svg';
+  import { siteConfig } from '$lib/config/site';
+
+  const EVENTO = 'Copa Domus 2026';
+  const FECHAS = '5, 6 y 8 de diciembre';
+  const PREMIO = 'unos audífonos Bluetooth'; // genérico: el premio se muestra en el stand
+
+  let nombre = $state('');
+  let apellido = $state('');
+  let telefono = $state('');
+  let academia = $state('');
+  let coach = $state('');
+  let coachTelefono = $state('');
+  let acepta = $state(false);
+  let empresa = $state(''); // trampa para bots: un humano no la ve
+  let status = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
+  let errorMsg = $state('');
+  let intentado = $state(false);
+
+  // Celulares de Perú por defecto; si escriben +52... también vale.
+  const tel = (v: string) => {
+    const p = parsePhoneNumberFromString(v.trim(), 'PE');
+    return p && p.isValid() ? p : null;
+  };
+  const telOk = $derived(tel(telefono));
+  const coachTelOk = $derived(tel(coachTelefono));
+  const lleno = (v: string) => v.trim().length > 0;
+  const valid = $derived(
+    lleno(nombre) && lleno(apellido) && !!telOk && lleno(academia) && lleno(coach) && !!coachTelOk && acepta
+  );
+
+  async function enviar(e: SubmitEvent) {
+    e.preventDefault();
+    intentado = true;
+    if (!valid || status === 'loading') return;
+    if (empresa) {
+      status = 'success';
+      return;
+    }
+    status = 'loading';
+    errorMsg = '';
+    try {
+      const webhook = env.PUBLIC_N8N_SORTEO_WEBHOOK;
+      if (!webhook) throw new Error('El sorteo no está disponible en este momento.');
+      const res = await fetch(webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          evento: EVENTO,
+          nombre: nombre.trim(),
+          apellido: apellido.trim(),
+          telefono: telOk!.format('E.164'),
+          academia: academia.trim(),
+          coach_nombre: coach.trim(),
+          coach_telefono: coachTelOk!.format('E.164'),
+          acepta_terminos: true,
+          utm_source: new URLSearchParams(location.search).get('utm_source') ?? '',
+          created_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) throw new Error(`No pudimos registrarte (código ${res.status}). Intenta de nuevo.`);
+      status = 'success';
+    } catch (err) {
+      status = 'error';
+      errorMsg = err instanceof Error ? err.message : 'No pudimos registrarte. Intenta de nuevo.';
+    }
+  }
+
+  function otro() {
+    nombre = apellido = telefono = '';
+    acepta = false;
+    intentado = false;
+    status = 'idle';
+  }
+</script>
+
+<svelte:head>
+  <title>Sorteo FlowPass · {EVENTO}</title>
+  <meta name="description" content={`Participa en el sorteo de FlowPass en el ${EVENTO}.`} />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#f5f3ff" />
+</svelte:head>
+
+<div class="sr">
+  <main class="col">
+    <section class="pass" aria-labelledby="title">
+      <div class="top">
+        <img class="pass-logo" src={logo} alt="FlowPass" width="1042" height="332" />
+        <span class="tag">🏐 Sorteo</span>
+      </div>
+      <h1 id="title">{status === 'success' ? '¡Ya estás participando!' : 'Participa en el sorteo'}</h1>
+      <p class="pass-sub">
+        {#if status === 'success'}
+          Mucha suerte, {nombre.trim() || 'campeón'}. Si ganas te escribimos al WhatsApp.
+        {:else}
+          Gana {PREMIO} en la {EVENTO}. Llénalo en 1 minuto.
+        {/if}
+      </p>
+      <div class="cut" aria-hidden="true"></div>
+      <p class="ticket">{EVENTO} · {FECHAS}</p>
+    </section>
+
+    {#if status === 'success'}
+      <div class="done">
+        <button type="button" class="btn ghost" onclick={otro}>Registrar a otro jugador</button>
+        <a class="link" href="/links">Conoce FlowPass</a>
+      </div>
+    {:else}
+      <form class="card" onsubmit={enviar} novalidate>
+        <fieldset>
+          <legend>Tus datos</legend>
+          <div class="row">
+            <label>
+              <span>Nombre</span>
+              <input bind:value={nombre} autocomplete="given-name" class:bad={intentado && !lleno(nombre)} />
+            </label>
+            <label>
+              <span>Apellido</span>
+              <input bind:value={apellido} autocomplete="family-name" class:bad={intentado && !lleno(apellido)} />
+            </label>
+          </div>
+          <label>
+            <span>Celular</span>
+            <input
+              bind:value={telefono}
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="987 654 321"
+              class:bad={intentado && !telOk}
+            />
+            {#if intentado && !telOk}<small>Revisa el número</small>{/if}
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu academia</legend>
+          <label>
+            <span>Nombre de la academia</span>
+            <input bind:value={academia} autocomplete="organization" class:bad={intentado && !lleno(academia)} />
+          </label>
+          <label>
+            <span>Coach o dueño</span>
+            <input bind:value={coach} class:bad={intentado && !lleno(coach)} />
+          </label>
+          <label>
+            <span>Celular del coach o dueño</span>
+            <input
+              bind:value={coachTelefono}
+              type="tel"
+              inputmode="tel"
+              placeholder="987 654 321"
+              class:bad={intentado && !coachTelOk}
+            />
+            {#if intentado && !coachTelOk}<small>Revisa el número</small>{/if}
+          </label>
+        </fieldset>
+
+        <input class="hp" bind:value={empresa} tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label class="check" class:bad={intentado && !acepta}>
+          <input type="checkbox" bind:checked={acepta} />
+          <span>
+            Acepto que FlowPass use estos datos para el sorteo y para contactarnos. Si soy menor de edad, tengo permiso de mi coach o mis papás.
+            <a href="/privacidad" target="_blank" rel="noopener">Privacidad</a>
+          </span>
+        </label>
+
+        {#if status === 'error'}<p class="err" role="alert">{errorMsg}</p>{/if}
+
+        <button class="btn" type="submit" disabled={status === 'loading'}>
+          {status === 'loading' ? 'Enviando…' : 'Participar'}
+        </button>
+      </form>
+    {/if}
+
+    <a class="domain" href={siteConfig.url}>flow-pass.com</a>
+  </main>
+</div>
+
+<style>
+  .sr {
+    --ground: #f5f3ff;
+    --ink: #16123a;
+    --muted: #6b6790;
+    --violet: #531dd8;
+    --blue: #3168f4;
+    --mint: #01f59e;
+    --line: rgba(22, 18, 58, 0.12);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 20px 40px;
+    color: var(--ink);
+    background: var(--ground);
+    font-family: 'OktahNeue', 'Inter', system-ui, sans-serif;
+  }
+  .col { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; }
+
+  /* Mismo "pase" que /links */
+  .pass {
+    position: relative;
+    padding: 22px 22px 16px;
+    border-radius: 24px;
+    color: #fff;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(1, 245, 158, 0.28), transparent 55%),
+      linear-gradient(155deg, var(--violet) 0%, #4128e0 45%, var(--blue) 100%);
+    box-shadow: 0 26px 46px -28px rgba(83, 29, 216, 0.75);
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .pass-logo { width: 100px; height: auto; filter: brightness(0) invert(1); }
+  .tag {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #06231a;
+    background: var(--mint);
+  }
+  h1 {
+    margin: 20px 0 0;
+    font-family: 'Epoch', 'Syne', system-ui, sans-serif;
+    font-size: clamp(26px, 7.5vw, 32px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .pass-sub { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
+  .cut { position: relative; margin: 18px -22px 12px; border-top: 2px dashed rgba(255, 255, 255, 0.28); }
+  .cut::before,
+  .cut::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ground);
+  }
+  .cut::before { left: -11px; }
+  .cut::after { right: -11px; }
+  .ticket { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+
+  /* Formulario */
+  .card {
+    margin-top: 16px;
+    padding: 20px 18px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 34px -26px rgba(22, 18, 58, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 12px; }
+  legend { margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--violet); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 600; }
+  input:not([type='checkbox']) {
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px; /* 16px evita el zoom automático en iPhone */
+    font-weight: 500;
+    color: var(--ink);
+    background: #fbfaff;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input:focus { outline: none; border-color: var(--violet); background: #fff; }
+  input.bad { border-color: #e0475b; }
+  small { font-size: 12px; font-weight: 500; color: #e0475b; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--violet); flex: none; }
+  .check.bad span { color: #e0475b; }
+  .check a { color: var(--violet); }
+
+  .err { margin: 0; font-size: 13.5px; color: #e0475b; }
+  .btn {
+    min-height: 50px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #06231a;
+    background: var(--mint);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn.ghost { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+  .done { margin-top: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .link { align-self: center; font-size: 15px; font-weight: 600; color: var(--violet); }
+  .domain {
+    margin-top: 28px;
+    align-self: center;
+    font-family: 'Epoch', 'Syne', system-ui, sans-serif;
+    font-size: 16px;
+    color: var(--violet);
+    text-decoration: none;
+  }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  @media (max-width: 340px) {
+    .sr { padding-inline: 14px; }
+    .row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
