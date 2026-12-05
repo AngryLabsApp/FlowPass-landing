@@ -6,7 +6,9 @@
   // (`sorteo_participantes`, ver docs/sql/sorteo-participantes.sql), no se mezcla con los leads.
   // Para un evento nuevo basta cambiar EVENTO, FECHAS y PREMIO.
   // Muchos participantes son menores (sub 15 / sub 17): el texto de aceptación incluye a su coach o papás.
-  import { env } from '$env/dynamic/public';
+  // Estática (no $env/dynamic): queda dentro del JS con hash del build. /_app/env.js se servía
+  // con caché de 1 año y un navegador que ya lo tenía no veía la variable nueva.
+  import { PUBLIC_N8N_SORTEO_WEBHOOK } from '$env/static/public';
   import { parsePhoneNumberFromString } from 'libphonenumber-js';
   import logo from '$lib/assets/icons/logo-icon.svg';
   import { siteConfig } from '$lib/config/site';
@@ -50,7 +52,7 @@
     status = 'loading';
     errorMsg = '';
     try {
-      const webhook = env.PUBLIC_N8N_SORTEO_WEBHOOK;
+      const webhook = PUBLIC_N8N_SORTEO_WEBHOOK;
       if (!webhook) throw new Error('El sorteo no está disponible en este momento.');
       const res = await fetch(webhook, {
         method: 'POST',
