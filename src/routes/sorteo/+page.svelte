@@ -103,7 +103,7 @@
         {#if status === 'success'}
           Mucha suerte, {nombre.trim() || 'campeón'}. Si ganas te escribimos al WhatsApp.
         {:else}
-          Gana {PREMIO} en la {EVENTO}. Llénalo en 1 minuto.
+          Gana {PREMIO}. Llénalo en 1 minuto.
         {/if}
       </p>
       <div class="cut" aria-hidden="true"></div>
@@ -209,8 +209,8 @@
   /* Mismo "pase" que /links */
   .pass {
     position: relative;
-    padding: 22px 22px 16px;
-    border-radius: 24px;
+    padding: 16px 18px 12px;
+    border-radius: 20px;
     color: #fff;
     background:
       radial-gradient(120% 80% at 100% 0%, rgba(1, 245, 158, 0.28), transparent 55%),
@@ -218,24 +218,24 @@
     box-shadow: 0 26px 46px -28px rgba(83, 29, 216, 0.75);
   }
   .top { display: flex; align-items: center; justify-content: space-between; }
-  .pass-logo { width: 100px; height: auto; filter: brightness(0) invert(1); }
+  .pass-logo { width: 84px; height: auto; filter: brightness(0) invert(1); }
   .tag {
-    padding: 5px 11px;
+    padding: 3px 9px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: #06231a;
     background: var(--mint);
   }
   h1 {
-    margin: 20px 0 0;
+    margin: 12px 0 0;
     font-family: 'Epoch', 'Syne', system-ui, sans-serif;
-    font-size: clamp(26px, 7.5vw, 32px);
+    font-size: clamp(22px, 6.2vw, 26px);
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
-  .pass-sub { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
-  .cut { position: relative; margin: 18px -22px 12px; border-top: 2px dashed rgba(255, 255, 255, 0.28); }
+  .pass-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
+  .cut { position: relative; margin: 12px -18px 10px; border-top: 2px dashed rgba(255, 255, 255, 0.28); }
   .cut::before,
   .cut::after {
     content: '';
@@ -248,11 +248,11 @@
   }
   .cut::before { left: -11px; }
   .cut::after { right: -11px; }
-  .ticket { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .ticket { margin: 0; font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 
   /* Formulario */
   .card {
-    margin-top: 16px;
+    margin-top: 12px;
     padding: 18px 16px;
     border-radius: 20px;
     background: #fff;
