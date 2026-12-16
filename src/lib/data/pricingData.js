@@ -3,7 +3,7 @@
  * 4 planes self-serve (Pocket / Lite / Full / Ultra) + Enterprise (bajo evaluación).
  *
  * Precios: solo el respaldo en USD vive acá. Los de cada país (PE, MX...) vienen del API (GET /signup/pricing, todos a la vez)
- * y se leen de `livePricing.grid`. Packs de WhatsApp: solo USD; en países con precio propio se muestran sin monto.
+ * y se leen de `livePricing.grid`. Los packs de WhatsApp sí van a mano por país (ver `WHATSAPP_PACK_100`).
  *
  * Lógica de precios:
  *  - Cada plan tiene una única grilla `prices`. WhatsApp automático viene incluido
@@ -160,10 +160,10 @@ export const plans = [
   {
     id: "pocket",
     name: "Flow Pocket",
-    tagline: "Ideal para empezar",
-    activeStudents: "0 – 30 alumnos activos",
-    maxActiveStudents: 30,
-    registeredStudents: "Hasta 400 alumnos registrados",
+    tagline: "Ideal para comenzar",
+    activeStudents: "Hasta 50 alumnos activos",
+    maxActiveStudents: 50,
+    registeredStudents: "Hasta 500 alumnos registrados",
     highlight: false,
     freeTrial: false,
     flowyBeta: true,
@@ -193,9 +193,9 @@ export const plans = [
   {
     id: "lite",
     name: "Flow Lite",
-    tagline: "Para seguir creciendo",
-    activeStudents: "30 – 80 alumnos activos",
-    maxActiveStudents: 80,
+    tagline: "Para continuar creciendo",
+    activeStudents: "51 a 100 alumnos activos",
+    maxActiveStudents: 100,
     registeredStudents: "Hasta 1,000 alumnos registrados",
     highlight: false,
     freeTrial: false,
@@ -224,7 +224,7 @@ export const plans = [
     id: "full",
     name: "Flow Full",
     tagline: "Para operaciones consolidadas",
-    activeStudents: "80 – 200 alumnos activos",
+    activeStudents: "101 a 200 alumnos activos",
     maxActiveStudents: 200,
     registeredStudents: "Hasta 2,000 alumnos registrados",
     highlight: true,
@@ -254,9 +254,9 @@ export const plans = [
     id: "ultra",
     name: "Flow Ultra",
     tagline: "Para operaciones de alto volumen",
-    activeStudents: "200 – 350 alumnos activos",
-    maxActiveStudents: 350,
-    registeredStudents: "Hasta 3,500 alumnos registrados",
+    activeStudents: "201 a 400 alumnos activos",
+    maxActiveStudents: 400,
+    registeredStudents: "Hasta 4,000 alumnos registrados",
     highlight: false,
     freeTrial: false,
     flowyBeta: true,
@@ -268,7 +268,7 @@ export const plans = [
     teamSeats: 20, // null = ilimitados
     extraSiteFee: { PE: 200 }, // por sede adicional de ESTE tamaño; MX/US a consultar
     nonCardFee: { PE: 50 }, // recargo mensual si paga sin tarjeta (Yape, Plin, transferencia). Solo Perú.
-    whatsappIncluded: { total: 700, auto: 350, manual: 350 },
+    whatsappIncluded: { total: 800, auto: 400, manual: 400 },
     features: [
       { label: "Gestión de alumnos, asistencia con geolocalización y membresías (clases, planes o paquetes)", included: true },
       { label: "Ventas, ingresos, gastos e inventario", included: true },
@@ -302,35 +302,42 @@ export const plans = [
 ];
 
 /**
+ * Precio de 100 mensajes extra de WhatsApp por país. Base: S/0.25 por mensaje en Perú; el resto es esa base
+ * convertida a su moneda y redondeada (tipo de cambio del 2026-12-16). Si una moneda se mueve mucho, se ajusta acá.
+ * Claves = las de `livePricing.priceKey` ("US" = otros países, en USD). País sin precio acá: "consulta el precio".
+ * @type {Record<string, number>}
+ */
+const WHATSAPP_PACK_100 = {
+  PE: 25, // PEN
+  US: 7.5, // USD
+  EC: 7.5, // USD
+  PA: 7.5, // USD
+  MX: 145, // MXN
+  CO: 25500, // COP
+  AR: 12000, // ARS
+  BO: 86, // BOB
+  PY: 46000, // PYG
+  CL: 7500, // CLP
+  UY: 300, // UYU
+  DO: 450, // DOP
+  GT: 55, // GTQ
+  CR: 3200, // CRC
+};
+
+/** @param {number} reminders */
+const packPrices = (reminders) =>
+  Object.fromEntries(Object.entries(WHATSAPP_PACK_100).map(([country, price]) => [country, (price * reminders) / 100]));
+
+/**
  * Recordatorios automáticos de pago por WhatsApp — packs de top-up.
- * Úsalos cuando un cliente supera los recordatorios incluidos en su plan.
+ * Úsalos cuando un cliente supera los recordatorios incluidos en su plan. Todos cuestan lo mismo por mensaje.
  * @type {Array<{name: string, reminders: number, highlight: boolean, prices: Record<string, number>}>}
  */
 export const whatsappPackages = [
-  {
-    name: "Básico",
-    reminders: 100,
-    highlight: false,
-    prices: { US: 10 },//Costo unitario: 0.4
-  },
-  {
-    name: "Medio",
-    reminders: 200,
-    highlight: false,
-    prices: { US: 18 },//Costo unitario: 0.35
-  },
-  {
-    name: "Pro",
-    reminders: 300,
-    highlight: true,
-    prices: { US: 25 },//Costo unitario: 0.30
-  },
-  {
-    name: "Avanzado",
-    reminders: 400,
-    highlight: false,
-    prices: { US: 30 },//Costo unitario: 0.25
-  },
+  { name: "Básico", reminders: 100, highlight: false, prices: packPrices(100) },
+  { name: "Medio", reminders: 200, highlight: false, prices: packPrices(200) },
+  { name: "Pro", reminders: 300, highlight: true, prices: packPrices(300) },
+  { name: "Avanzado", reminders: 400, highlight: false, prices: packPrices(400) },
 ];
 
 /**

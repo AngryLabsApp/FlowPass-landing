@@ -86,7 +86,7 @@
     const min = minOf(plans[i], i);
     const max = plans[i].maxActiveStudents ?? 0;
     if (students > min && students <= max) return;
-    students = Math.round((min + max) / 2 / 5) * 5; // mitad del rango: Pocket 15, Lite 55, Full 140, Ultra 275
+    students = Math.round((min + max) / 2 / 5) * 5; // mitad del rango: Pocket 25, Lite 75, Full 150, Ultra 300
   }
   const qPlan = $derived(plans.find((p) => p.id === (quotePlan ?? fit?.id ?? 'ultra'))!);
   // null = esa tarjeta no tiene precio en la moneda del país (sin plan vinculado o sin ese ciclo): se muestra "Consulta el precio", nunca un monto 0.
@@ -98,10 +98,19 @@
     return `${x.symbol}${x.number}`;
   };
   const code = $derived(formatPriceParts(0, country).code || (country === 'PE' ? 'PEN' : 'USD'));
-  // Pack de WhatsApp: solo hay precio en USD; en países con precio propio se consulta.
+  // Pack de WhatsApp: precio por país en pricingData.js; si falta el de un país, se muestra "consulta el precio".
   const packPrice = (w: (typeof whatsappPackages)[number]) => (w.prices as Record<string, number>)[country];
+  // Fuera de Perú el monto lleva su moneda al lado: "$145" solo se leería como dólares.
+  const packCode = $derived(loading || country === 'PE' ? '' : ` ${code}`);
+  // Precio por mensaje extra (todos los packs cuestan lo mismo por mensaje). Hasta 3 decimales: en USD es 0.075.
+  const perMessage = $derived.by(() => {
+    const total = packPrice(whatsappPackages[0]);
+    if (total === undefined) return null;
+    const v = total / whatsappPackages[0].reminders;
+    return `${formatPriceParts(0, country).symbol}${v.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 3 })}`;
+  });
   const sizeLabel = (p: (typeof plans)[number], i: number) =>
-    minOf(p, i) === 0 ? `Hasta ${p.maxActiveStudents}` : `${minOf(p, i)} – ${p.maxActiveStudents}`;
+    minOf(p, i) === 0 ? `Hasta ${p.maxActiveStudents}` : `${minOf(p, i) + 1} a ${p.maxActiveStudents}`;
   const months = $derived(cycle === 'trimestral' ? 3 : cycle === 'anual' ? 12 : 1);
   // Ahorro real de pagar el ciclo vs. mes a mes, calculado de los precios de cada plan (nunca un % fijo):
   // (precio mensual de lista × meses) − lo que se cobra en el ciclo. 0 = ese plan no tiene descuento en ese ciclo.
@@ -169,7 +178,8 @@
   <div class="finder" use:reveal>
     <label for="n-alumnos">¿Cuántos alumnos activos tienes hoy? <span class="def">(los que tienen un plan vigente)</span></label>
     <div class="finder-row">
-      <input id="n-alumnos" type="range" min="1" max="400" bind:value={students} />
+      <!-- Llega a más que Ultra (400) para que se pueda ver cuándo toca Flow Enterprise -->
+      <input id="n-alumnos" type="range" min="1" max="500" bind:value={students} />
       <output for="n-alumnos">
         {#if fit}
           Con <b>{students}</b> alumnos activos te corresponde <b>{fit.name}</b>: {#if priceOf(fit) === null && !loading}consulta el precio.{:else}{@render amount(priceOf(fit))} al mes.{/if}
@@ -224,7 +234,7 @@
         {:else if !loading && cycle !== 'mensual' && priceOf(p) !== null}<span class="save none">Sin descuento {cycle}</span>{/if}
         <!-- Al cambiar de país el monto se vuelve a dibujar con una entrada corta, escalonada por tarjeta. -->
         {#key country}
-        <div class="amt price-in" style={`animation-delay: ${i * 50}ms`}>{#if priceOf(p) === null && !loading}<span class="ask">Consulta el precio</span>{:else}{@render amount(priceOf(p))} <small>{#if !loading}{code} {/if}/ mes</small>{#if saving && saving.amount > 0} <s class="was">{money(saving.monthly)}</s>{/if}{/if}</div>
+        <div class="amt price-in" style={`animation-delay: ${i * 50}ms`}>{#if priceOf(p) === null && !loading}<span class="ask">Consulta el precio</span>{:else}{@render amount(priceOf(p))} <small>{#if !loading}{code}{' '}{/if}/ mes</small>{#if saving && saving.amount > 0} <s class="was">{money(saving.monthly)}</s>{/if}{/if}</div>
         {/key}
         {#if cycle !== 'mensual' && priceOf(p) !== null}
           <p class="per">Se cobra {@render amount((priceOf(p) ?? 0) * months)} {cycle === 'trimestral' ? 'cada 3 meses' : 'una vez al año'}</p>
@@ -325,9 +335,9 @@
       <div class="extra">
         <span class="x-tag">Extra · WhatsApp</span>
         <h3>¿Te quedas corto de mensajes?</h3>
-        <p>Suma un pack de recordatorios al mes, solo si lo necesitas:</p>
+        <p>Suma un pack de recordatorios al mes, solo si lo necesitas.{#if !loading && perMessage}{' '}Cada mensaje extra cuesta <b>{perMessage}{packCode}</b>:{/if}</p>
         <div class="packs">
-          {#each whatsappPackages as w (w.name)}<span><b>+{w.reminders}</b>{#if packPrice(w) === undefined}consulta el precio{:else}{@render amount(packPrice(w))} / mes{/if}</span>{/each}
+          {#each whatsappPackages as w (w.name)}<span><b>+{w.reminders}</b>{#if packPrice(w) === undefined}consulta el precio{:else}{@render amount(packPrice(w))}{packCode} / mes{/if}</span>{/each}
         </div>
       </div>
       {#if country === 'PE'}

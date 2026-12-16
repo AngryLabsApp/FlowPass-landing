@@ -21,7 +21,8 @@ export const prerender = true;
 const CURRENCY: Record<string, string> = {
   PE: "PEN (S/)",
   MX: "MXN ($)",
-  US: "USD ($)"
+  US: "USD ($)",
+  EC: "Ecuador USD", PA: "Panamá USD", CO: "COP", AR: "ARS", BO: "BOB", PY: "PYG", CL: "CLP", UY: "UYU", DO: "DOP", GT: "GTQ", CR: "CRC"
 };
 
 const CYCLE_LABEL: Record<string, string> = {
