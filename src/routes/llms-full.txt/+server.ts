@@ -21,7 +21,8 @@ export const prerender = true;
 const CURRENCY: Record<string, string> = {
   PE: "PEN (S/)",
   MX: "MXN ($)",
-  US: "USD ($)"
+  US: "USD ($)",
+  EC: "Ecuador USD", PA: "Panamá USD", CO: "COP", AR: "ARS", BO: "BOB", PY: "PYG", CL: "CLP", UY: "UYU", DO: "DOP", GT: "GTQ", CR: "CRC"
 };
 
 const CYCLE_LABEL: Record<string, string> = {
@@ -114,6 +115,7 @@ FlowPass es una plataforma web (SaaS multi-tenant) que centraliza la operación 
 - Accesos para el equipo según plan: 5 (Pocket), 10 (Lite), 15 (Full) o 20 (Ultra).
 - Uso real (octubre 2026): más de 50 academias activas en Perú y México, más de 7,700 alumnos gestionados y más de 78 mil asistencias registradas en 2026.
 - Multi-sede: cada sede adicional es independiente y se paga según su tamaño, desde S/30 al mes.
+- Desde Flow Lite: tienda online (los clientes ven los productos por un link y separan su pedido; el pago lo coordina el negocio) y agenda de reservas (cada clase con cupos que los alumnos separan).
 - Portal del alumno con la marca del negocio (asistencia, plan y pase de acceso con QR).
 - Facturación electrónica SUNAT en Perú: 50 comprobantes S/30, 150 S/50, 250 S/60, 500 S/70 al mes.
 - Flowy: asistente de IA que conoce el negocio (beta).

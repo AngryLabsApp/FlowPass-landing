@@ -35,7 +35,7 @@ export const siteConfig = {
     representative: 'Grecia Delgado Muñoz',
     representativeEmail: 'grecia.delgado@flow-pass.com',
     // Fecha de la última versión de /terminos. Se guarda en la cuenta al registrarse: al cambiar los términos, cambiarla.
-    termsVersion: '2026-11-17'
+    termsVersion: '2026-12-16'
   },
   phone: PHONES.PE.raw, // Código de país sin + (PE — default histórico)
   phoneFormatted: PHONES.PE.formatted,

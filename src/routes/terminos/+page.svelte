@@ -24,10 +24,10 @@
 
   // Accesos del equipo: los mismos de pricingData.js (teamSeats).
   const limites = [
-    { plan: "Flow Pocket", limite: 30, extra: 10, maximo: 40, registrados: "400", mensajes: 100, accesos: 5 },
-    { plan: "Flow Lite", limite: 80, extra: 20, maximo: 100, registrados: "1,000", mensajes: 200, accesos: 10 },
+    { plan: "Flow Pocket", limite: 50, extra: 10, maximo: 60, registrados: "500", mensajes: 100, accesos: 5 },
+    { plan: "Flow Lite", limite: 100, extra: 20, maximo: 120, registrados: "1,000", mensajes: 200, accesos: 10 },
     { plan: "Flow Full", limite: 200, extra: 30, maximo: 230, registrados: "2,000", mensajes: 400, accesos: 15 },
-    { plan: "Flow Ultra", limite: 350, extra: 50, maximo: 400, registrados: "3,500", mensajes: 700, accesos: 20 },
+    { plan: "Flow Ultra", limite: 400, extra: 50, maximo: 450, registrados: "4,000", mensajes: 800, accesos: 20 },
   ];
 
   const vacaciones = [
@@ -45,7 +45,7 @@
   title="Términos y"
   titleGrad="condiciones"
   subtitle="Para academias y negocios que contratan FlowPass."
-  lastUpdate="17 de noviembre de 2026"
+  lastUpdate="16 de diciembre de 2026"
   lastUpdateISO={siteConfig.legal.termsVersion}
   {sections}
 >
