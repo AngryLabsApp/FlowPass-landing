@@ -36,6 +36,7 @@ Diferenciales clave:
 - Flowy: asistente de IA entrenado con datos del negocio (beta).
 - Uso real (octubre 2026): más de 50 academias activas en Perú y México, más de 7,700 alumnos gestionados y más de 78 mil asistencias registradas en 2026.
 - Multi-sede: cada sede adicional es independiente (sus propios alumnos, mensajes y accesos) y se paga según su tamaño, desde S/30 al mes.
+- Desde Flow Lite: tienda online (los clientes ven los productos por un link y separan su pedido; el pago lo coordina el negocio) y agenda de reservas (cada clase con cupos que los alumnos separan).
 - Portal del alumno con el logo y colores del negocio: marca asistencia, ve su plan y su pase de acceso con QR, desde la web o la app Android.
 - Facturación electrónica SUNAT en Perú, en packs de comprobantes desde S/30 al mes.
 - Soporte cercano y personalizado con acceso directo al equipo.

@@ -111,6 +111,7 @@
   });
   const sizeLabel = (p: (typeof plans)[number], i: number) =>
     minOf(p, i) === 0 ? `Hasta ${p.maxActiveStudents}` : `${minOf(p, i) + 1} a ${p.maxActiveStudents}`;
+  const hasFeature = (p: (typeof plans)[number], label: string) => p.features.some((f) => f.included && f.label.startsWith(label));
   const months = $derived(cycle === 'trimestral' ? 3 : cycle === 'anual' ? 12 : 1);
   // Ahorro real de pagar el ciclo vs. mes a mes, calculado de los precios de cada plan (nunca un % fijo):
   // (precio mensual de lista × meses) − lo que se cobra en el ciclo. 0 = ese plan no tiene descuento en ese ciclo.
@@ -239,7 +240,10 @@
         {#if cycle !== 'mensual' && priceOf(p) !== null}
           <p class="per">Se cobra {@render amount((priceOf(p) ?? 0) * months)} {cycle === 'trimestral' ? 'cada 3 meses' : 'una vez al año'}</p>
         {/if}
-        <p class="key">{p.whatsappIncluded?.total} mensajes de WhatsApp al mes</p>
+        <div class="key">
+          <p>{p.whatsappIncluded?.total} mensajes de WhatsApp al mes</p>
+          {#if hasFeature(p, 'Tienda online') && hasFeature(p, 'Agenda de reservas')}<p class="plus"><b>+</b> Tienda online y agenda de reservas</p>{/if}
+        </div>
         <a
           class="btn plan-btn"
           class:mine={fit?.id === p.id}
@@ -301,7 +305,10 @@
           {#each ['Alumnos, asistencia y membresías', 'Portal de alumnos (web y app)', 'Ventas, ingresos, gastos e inventario', 'Estadísticas y reportes', 'Flowy, asistente de IA (beta)'] as f (f)}
             <tr><th scope="row">{f}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}><span class="yes" aria-label="Incluido">✓</span></td>{/each}</tr>
           {/each}
-          <tr><th scope="row">Varias membresías por alumno</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{#if p.features.find((f) => f.label.startsWith('Membresías simultáneas'))?.included}<span class="yes" aria-label="Incluido">✓</span>{:else}<span class="nope" aria-label="No incluido">–</span>{/if}</td>{/each}</tr>
+          <!-- Desde Flow Lite: el ✓ sale de las features de cada plan (pricingData.js) -->
+          {#each [['Varias membresías por alumno', 'Membresías simultáneas'], ['Tienda online con pedidos', 'Tienda online'], ['Agenda de reservas por clase', 'Agenda de reservas']] as [f, feature] (f)}
+            <tr><th scope="row">{f}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{#if hasFeature(p, feature)}<span class="yes" aria-label="Incluido">✓</span>{:else}<span class="nope" aria-label="No incluido">–</span>{/if}</td>{/each}</tr>
+          {/each}
           {#if country === 'PE'}
           <tr class="same"><th scope="row">Facturación SUNAT</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>Opcional · desde S/30</td>{/each}</tr>
           {/if}
@@ -501,6 +508,8 @@
   .save.none { font-weight: 600; background: var(--bg-2); color: var(--fg-3); }
   .was { white-space: nowrap; font-family: var(--body); font-size: 15px; color: var(--fg-3); letter-spacing: 0; }
   .key { font-size: 14px; color: var(--fg-2); padding-top: 12px; border-top: 1px solid var(--line); }
+  .key p { margin: 0; }
+  .key .plus { margin-top: 4px; color: var(--fg); font-weight: 600; }
   .plan .btn { margin-top: auto; justify-content: center; }
   /* Todos los planes con botón sólido; el que le corresponde, en verde */
   .plan-btn { background: var(--fg); color: var(--bg); border-radius: 999px; }
