@@ -111,6 +111,20 @@
   });
   const sizeLabel = (p: (typeof plans)[number], i: number) =>
     minOf(p, i) === 0 ? `Hasta ${p.maxActiveStudents}` : `${minOf(p, i) + 1} a ${p.maxActiveStudents}`;
+
+  // Íconos de línea para las filas de "Funciones" en Comparar planes (SVG, no emojis: se ven igual en todo celular).
+  const fIcons: Record<string, string> = {
+    'Alumnos, asistencia y membresías': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'Portal de alumnos (web y app)': '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    'Ventas, ingresos, gastos e inventario': '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7V6a2 2 0 0 1 2-2h11v3"/><circle cx="16" cy="14" r="1.2"/>',
+    'Estadísticas y reportes': '<path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-3"/>',
+    'Flowy, asistente de IA (beta)': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    'Varias membresías por alumno': '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+    'Tienda online con pedidos': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    'Agenda de reservas por clase': '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    'Facturación SUNAT': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    'Sedes adicionales': '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>'
+  };
   const hasFeature = (p: (typeof plans)[number], label: string) => p.features.some((f) => f.included && f.label.startsWith(label));
   const months = $derived(cycle === 'trimestral' ? 3 : cycle === 'anual' ? 12 : 1);
   // Ahorro real de pagar el ciclo vs. mes a mes, calculado de los precios de cada plan (nunca un % fijo):
@@ -282,8 +296,9 @@
     </div>
   </div>
 
+  {#snippet fl(label: string)}<span class="fl"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html fIcons[label]}</svg>{label}</span>{/snippet}
   <details class="compare" bind:this={compareEl} bind:open={compareOpen}>
-    <summary><span class="cmp-sum"><b>Comparar planes</b><small>Todo lo que incluye cada plan, lado a lado</small></span></summary>
+    <summary><span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></span><span class="cmp-sum"><b>Comparar planes</b><small>Todo lo que incluye cada plan, lado a lado</small></span></summary>
     <div class="cmp-wrap">
       <table>
         <thead>
@@ -303,23 +318,20 @@
           <tr><th scope="row">Manuales</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{p.whatsappIncluded?.manual}</td>{/each}</tr>
           <tr class="grp"><th scope="rowgroup" colspan="5">Funciones</th></tr>
           {#each ['Alumnos, asistencia y membresías', 'Portal de alumnos (web y app)', 'Ventas, ingresos, gastos e inventario', 'Estadísticas y reportes', 'Flowy, asistente de IA (beta)'] as f (f)}
-            <tr><th scope="row">{f}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}><span class="yes" aria-label="Incluido">✓</span></td>{/each}</tr>
+            <tr><th scope="row">{@render fl(f)}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}><span class="yes" aria-label="Incluido">✓</span></td>{/each}</tr>
           {/each}
           <!-- Desde Flow Lite: el ✓ sale de las features de cada plan (pricingData.js) -->
           {#each [['Varias membresías por alumno', 'Membresías simultáneas'], ['Tienda online con pedidos', 'Tienda online'], ['Agenda de reservas por clase', 'Agenda de reservas']] as [f, feature] (f)}
-            <tr><th scope="row">{f}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{#if hasFeature(p, feature)}<span class="yes" aria-label="Incluido">✓</span>{:else}<span class="nope" aria-label="No incluido">–</span>{/if}</td>{/each}</tr>
+            <tr><th scope="row">{@render fl(f)}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{#if hasFeature(p, feature)}<span class="yes" aria-label="Incluido">✓</span>{:else}<span class="nope" aria-label="No incluido">–</span>{/if}</td>{/each}</tr>
           {/each}
           {#if country === 'PE'}
-          <tr class="same"><th scope="row">Facturación SUNAT</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>Opcional · desde S/30</td>{/each}</tr>
+          <tr class="same"><th scope="row">{@render fl('Facturación SUNAT')}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>Opcional · desde S/30</td>{/each}</tr>
           {/if}
-          <tr class="same"><th scope="row">Sedes adicionales</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{country === 'PE' ? 'Opcional · desde S/30 por sede' : 'Opcional · a consultar'}</td>{/each}</tr>
+          <tr class="same"><th scope="row">{@render fl('Sedes adicionales')}</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{country === 'PE' ? 'Opcional · desde S/30 por sede' : 'Opcional · a consultar'}</td>{/each}</tr>
           <tr class="grp"><th scope="rowgroup" colspan="5">Soporte</th></tr>
           <tr><th scope="row">Nivel de soporte</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>{p.features.find((f) => f.label.startsWith('Soporte'))?.label.replace('Soporte ', '')}</td>{/each}</tr>
           <tr class="grp"><th scope="rowgroup" colspan="5">Precio</th></tr>
           <tr><th scope="row">Al mes</th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}><b>{@render amount(priceOf(p))}</b></td>{/each}</tr>
-          {#if country === 'PE'}
-          <tr class="nocard"><th scope="row">Sin tarjeta<small>Yape, Plin o transferencia</small></th>{#each plans as p, i (p.id)}<td class={`c${i}`} class:hl={fit?.id === p.id}>+{money(p.nonCardFee?.PE ?? 0)} al mes</td>{/each}</tr>
-          {/if}
         </tbody>
       </table>
     </div>
@@ -542,28 +554,34 @@
   .more[open] summary::after { content: '–'; }
   .more-body { padding: 4px 18px 22px; }
   .more-body > :first-child { margin-top: 18px; }
-  .compare { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .compare { margin-top: 18px; border: 1.5px solid color-mix(in srgb, #01f59e 55%, transparent); border-radius: 16px; background: var(--panel); overflow: hidden; }
   /* Fila de acordeón (como "Arma tu cotización"), no botón: el verde relleno se leía como "comprar". */
   .compare summary { cursor: pointer; list-style: none; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-radius: 16px; transition: background 0.2s; }
   .compare summary::-webkit-details-marker { display: none; }
-  .compare summary:hover { background: var(--bg-2); }
+  .compare summary:hover { background: color-mix(in srgb, #01f59e 16%, var(--panel)); }
+  .compare summary { justify-content: flex-start; background: color-mix(in srgb, #01f59e 10%, var(--panel)); }
+  .cmp-sum { flex: 1; }
+  .cmp-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #01f59e; color: #0b0b12; }
+  .cmp-ico svg { width: 22px; height: 22px; }
   .compare summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
   .cmp-sum { display: flex; flex-direction: column; gap: 2px; }
-  .cmp-sum b { font-size: 16px; color: var(--fg); }
+  .cmp-sum b { font-size: 18px; color: var(--fg); }
   .cmp-sum small { font-size: 13.5px; color: var(--fg-2); }
   /* Flecha en un círculo: dice "se abre", no "se compra". */
   .compare summary::after {
-    content: ''; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
-    background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat;
+    content: ''; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0;
+    background: #01f59e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b12' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat;
     transition: transform 0.25s;
   }
-  .compare[open] summary { border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+  .compare[open] summary { border-bottom: 1px solid color-mix(in srgb, #01f59e 35%, transparent); border-radius: 16px 16px 0 0; }
   .compare[open] summary::after { transform: rotate(180deg); }
   @media (prefers-reduced-motion: reduce) { .compare summary::after { transition: none; } }
   .col-pick { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 6px 10px; border-radius: 8px; }
   .col-pick:hover { text-decoration: underline; text-underline-offset: 3px; }
   .col-pick:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   .cmp-wrap { overflow-x: auto; }
+  .fl { display: inline-flex; align-items: center; gap: 10px; }
+  .fi { flex: none; width: 20px; height: 20px; color: var(--accent-text); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
   th, td { padding: 11px 14px; text-align: center; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   thead th { font-family: var(--display); font-size: 16px; background: var(--panel); }
@@ -573,8 +591,6 @@
   .yes { color: var(--accent-text); font-weight: 700; }
   .nope { color: var(--fg-3); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .nocard th small { display: block; font-size: 12px; font-weight: 400; color: var(--fg-3); }
-  .nocard td { font-size: 13.5px; color: var(--fg-2); }
   .cmp-note { padding: 14px 22px 18px; font-size: 13.5px; color: var(--fg-2); }
 
   .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
@@ -681,7 +697,9 @@
     tr.same td:nth-of-type(1) { display: block; grid-column: 1 / -1; background: none; }
     tr.grp th { padding: 14px 14px 2px; font-size: 10px; color: var(--accent-text); }
     .compare summary { padding: 12px 16px; font-size: 13px; }
-    .cmp-sum b { font-size: 14px; }
+    .cmp-sum b { font-size: 16px; }
+    .cmp-ico { width: 34px; height: 34px; border-radius: 10px; }
+    .cmp-ico svg { width: 19px; height: 19px; }
     .cmp-sum small { font-size: 12px; }
     .compare summary::after { width: 32px; height: 32px; }
   }
