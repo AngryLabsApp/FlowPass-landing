@@ -31,16 +31,14 @@
     <div class="copy">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias de todas las disciplinas en Latinoamérica</p>
       <h1>
-        <span class="sr-only">Tu negocio en orden. Tus noches, libres.</span>
-        <span class="l1" aria-hidden="true">Tu
-          <span class="rot">
-            {#each rubros as r, i (r)}<span class:on={i === idx}>{r}</span>{/each}
-          </span>
+        <span class="sr-only">Gestionar tu negocio nunca fue tan fácil.</span>
+        <span class="l1" aria-hidden="true">Gestionar tu</span>
+        <span class="rot" aria-hidden="true">
+          {#each rubros as r, i (r)}<span class:on={i === idx}>{r}</span>{/each}
         </span>
-        <span class="l2" aria-hidden="true">en orden.</span>
-        <span class="l3" aria-hidden="true">Tus noches, libres.</span>
+        <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
       </h1>
-      <p class="sub">Cobros, asistencia y recordatorios por WhatsApp. FlowPass lo hace por ti.</p>
+      <p class="sub">Cobros, asistencia y recordatorios por WhatsApp. <strong>FlowPass lo hace por ti.</strong></p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
@@ -154,11 +152,10 @@
   }
   h1 { font-size: clamp(30px, 4.6vw, 66px); margin-top: 16px; color: #fff; }
   h1 > span { display: block; }
-  /* "Tu" y el rubro siempre en la misma línea. */
-  .l1 { white-space: nowrap; }
+  /* El rubro va en su propia línea: los largos ("academia de baile") no empujan el resto. */
   .l3 { color: #01f59e; }
   /* Rubro rotando: todas las palabras en la misma celda (el ancho no salta); entra la activa. */
-  .rot { display: inline-grid; vertical-align: bottom; }
+  h1 > .rot { display: grid; justify-items: start; }
   .rot > span {
     grid-area: 1 / 1;
     white-space: nowrap;
@@ -176,6 +173,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .rot > span { transition: none; } }
   .sub { margin-top: 18px; font-size: 18px; max-width: 46ch; color: rgba(255, 255, 255, 0.86); }
+  .sub strong { color: #fff; font-weight: 700; white-space: nowrap; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .trust { margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
   /* Sutil a propósito: no compite con los dos botones. */
