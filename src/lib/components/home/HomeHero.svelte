@@ -8,8 +8,8 @@
   import { onMount } from 'svelte';
 
   // El rubro del titular va rotando: cada visitante ve el suyo. Arranca en "negocio" (sirve para todos)
-  // y pasa por las disciplinas con clientes reales. Máx. ~17 caracteres para que no salte de línea en celular.
-  const rubros = ['negocio', 'academia de baile', 'escuela de fútbol', 'gimnasio', 'escuela de música', 'academia de vóley', 'club de natación'];
+  // y pasa por las disciplinas con clientes reales. Solo disciplinas con clientes reales. Cada una debe entrar en una línea a 360 px.
+  const rubros = ['negocio', 'dojo', 'academia de baile', 'escuela de idiomas', 'escuela de fútbol', 'academia de vóley', 'escuela de música', 'club de natación', 'gimnasio de box', 'academia de básquet', 'escuela de patinaje', 'centro fitness'];
   let idx = $state(0);
 
   onMount(() => {
@@ -38,7 +38,7 @@
         </span>
         <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
       </h1>
-      <p class="sub">Cobros, asistencia y WhatsApp, con <span class="ia">IA</span>. <strong>FlowPass lo hace por ti.</strong></p>
+      <p class="sub">Toda tu academia en un solo lugar. Y <strong>Flowy</strong>, tu asistente con <span class="ia">IA</span> 24/7 que conoce tu negocio y te ayuda con cobros y reportes.</p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
@@ -47,7 +47,7 @@
         <a class="btn pill-white" href="#features">Ver la plataforma</a>
       </div>
       <!-- Sello de IA: lleva a la sección de Flowy. -->
-      <a class="ai-chip" href="#flowy"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 4.6 2.4 6.9 7 7.5-4.6.6-6.6 2.9-7 7.5-.4-4.6-2.4-6.9-7-7.5 4.6-.6 6.6-2.9 7-7.5Z"/><path d="M19 15.5c.2 1.9 1 2.8 2.8 3-1.8.2-2.6 1.1-2.8 3-.2-1.9-1-2.8-2.8-3 1.8-.2 2.6-1.1 2.8-3Z"/></svg></span>Incluye Flowy, tu asistente con IA</a>
+      <a class="ai-chip" href="#flowy"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 4.6 2.4 6.9 7 7.5-4.6.6-6.6 2.9-7 7.5-.4-4.6-2.4-6.9-7-7.5 4.6-.6 6.6-2.9 7-7.5Z"/><path d="M19 15.5c.2 1.9 1 2.8 2.8 3-1.8.2-2.6 1.1-2.8 3-.2-1.9-1-2.8-2.8-3 1.8-.2 2.6-1.1 2.8-3Z"/></svg></span>Mira a Flowy en acción</a>
       <p class="trust">Sin permanencia · Operativo 24/7 · Soporte 1 a 1</p>
       <!-- Sello de Meta: sutil, como una línea más de confianza. -->
       <MetaBadge inline class="hero-meta" />
