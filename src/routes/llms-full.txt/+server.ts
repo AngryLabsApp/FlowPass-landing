@@ -234,7 +234,8 @@ ${renderFaq()}
 - Instagram: ${siteConfig.social.instagram}
 - TikTok: ${siteConfig.social.tiktok}
 - Facebook: ${siteConfig.social.facebook}
-- WhatsApp directo: ${siteConfig.social.whatsapp}
+- WhatsApp Perú (academias de Perú): ${siteConfig.phones.PE.whatsapp}
+- WhatsApp México y LATAM (México y el resto de países): ${siteConfig.phones.MX.whatsapp}
 
 ## Blog FlowPass (artículos completos)
 ${posts.map((p) => `### ${p.title}\nURL: ${siteConfig.url}/blog/${p.slug}\nPublicado: ${p.date} · Autor: ${p.author}${p.authorRole ? ` (${p.authorRole})` : ""}\nResumen: ${p.resumen}\n\n${p.text}`).join("\n\n")}

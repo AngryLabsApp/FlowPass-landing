@@ -160,7 +160,7 @@
     return { lines, total, pending };
   });
 
-  const waNumber = $derived(country === 'MX' ? siteConfig.phones.MX : siteConfig.phones.PE);
+  const waNumber = $derived(country === 'PE' ? siteConfig.phones.PE : siteConfig.phones.MX);
   const waLink = (text: string) => `${waNumber.whatsapp}?text=${encodeURIComponent(text)}`;
   const quoteText = $derived(
     `¡Hola! Armé esta cotización en la web de FlowPass:\n${quote.lines.map(([a, b]) => `• ${a}: ${b}`).join('\n')}\nTotal al mes: ${money(quote.total)}${quote.pending ? ' + a consultar' : ''}`

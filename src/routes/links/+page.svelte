@@ -12,7 +12,7 @@
   const waMsg = encodeURIComponent('Hola 👋 Tengo una academia y quiero conocer FlowPass');
   const wa = [
     { country: 'Perú', flag: '/flags/pe.png', href: `${siteConfig.phones.PE.whatsapp}?text=${waMsg}` },
-    { country: 'México', flag: '/flags/mx.png', href: `${siteConfig.phones.MX.whatsapp}?text=${waMsg}` }
+    { country: 'México y otros países', flag: '/flags/mx.png', href: `${siteConfig.phones.MX.whatsapp}?text=${waMsg}` }
   ];
 
   // Video de presentación de la plataforma (YouTube @FlowPass). Se carga solo al tocar
@@ -38,7 +38,7 @@
   <title>FlowPass · Tu academia en un solo lugar</title>
   <meta
     name="description"
-    content="Agenda tu demo gratis de FlowPass por WhatsApp (Perú y México). Alumnos, pagos y asistencias de tu academia en un solo lugar."
+    content="Agenda tu demo gratis de FlowPass por WhatsApp (Perú, México y LATAM). Alumnos, pagos y asistencias de tu academia en un solo lugar."
   />
   <meta name="robots" content="noindex,follow" />
   <meta name="theme-color" content="#f5f3ff" />
