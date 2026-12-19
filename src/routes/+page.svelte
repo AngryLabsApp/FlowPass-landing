@@ -4,6 +4,7 @@
   import HomeHero from "$lib/components/home/HomeHero.svelte";
   import HomeIntro from "$lib/components/home/HomeIntro.svelte";
   import BeforeAfter from "$lib/components/home/BeforeAfter.svelte";
+  import HomeFlowy from "$lib/components/home/HomeFlowy.svelte";
   import PlatformTabs from "$lib/components/home/PlatformTabs.svelte";
   import StudentPortal from "$lib/components/home/StudentPortal.svelte";
   import Testimonials from "$lib/components/Testimonials.svelte";
@@ -65,6 +66,7 @@
   <HomeHero />
   <HomeIntro />
   <BeforeAfter />
+  <HomeFlowy />
   <PlatformTabs />
   <StudentPortal />
   <Testimonials />

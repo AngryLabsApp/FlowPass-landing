@@ -272,12 +272,12 @@
   <div class="pay-note">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
     <div>
-      <p><b>Pagas con tarjeta de crédito o débito</b>, con cobro automático cada ciclo. El pago lo procesa <b>dLocal</b>, nuestra pasarela de pago certificada PCI DSS. <b>FlowPass no guarda datos de tu tarjeta ni ninguna información financiera.</b></p>
+      <p><b>Pagas con tarjeta, con cobro automático.</b> Lo procesa dLocal (certificada PCI DSS): FlowPass no guarda los datos de tu tarjeta.</p>
       {#if country === 'US'}
         <p class="pay-pe">Se cobra en USD; dLocal puede mostrarlo en tu moneda local al pagar.</p>
       {/if}
       {#if country === 'PE'}
-        <p class="pay-pe">Solo en Perú y en casos puntuales se puede coordinar el pago por Yape, Plin o transferencia, con un cargo adicional por gestión (desde +S/10 al mes, según tu plan). Con tarjeta te olvidas de pagar cada mes y no pagas nada extra.</p>
+        <p class="pay-pe">Casos puntuales en Perú: Yape, Plin o transferencia, desde +S/10 al mes.</p>
       {/if}
     </div>
   </div>
