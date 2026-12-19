@@ -17,7 +17,7 @@
   <div class="hero-photo" style={`--photo:url(${heroPhoto})`}>
     <div class="media" role="img" aria-label="Dueña de un estudio de danza haciendo las cuentas del mes a mano, de noche, en su casa"></div>
     <div class="copy">
-      <p class="kicker">Academias, gimnasios y estudios · Perú y México</p>
+      <p class="kicker">Academias, gimnasios y estudios · Perú, México y Colombia</p>
       <h1>Tú enfócate en tu negocio. <span>Nosotros, en la operación.</span></h1>
       <p class="sub">Cobrar, recordar, anotar y emitir comprobantes. Cada mes, lo mismo. FlowPass lo hace por ti.</p>
       <div class="ctas">

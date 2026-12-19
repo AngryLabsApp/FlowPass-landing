@@ -18,7 +18,7 @@ export interface SEOPage {
 export const defaultSEO: SEOPage = {
   title: 'FlowPass · Software para membresías, academias y negocios',
   description:
-    'FlowPass: SaaS para academias, gimnasios y negocios de membresías en Perú y México. Alumnos, cobros y WhatsApp oficial. Sin permanencia.',
+    'FlowPass: SaaS para academias, gimnasios y negocios de membresías en Perú, México y Colombia. Alumnos, cobros y WhatsApp oficial. Sin permanencia.',
   keywords:
     'software para academias, software de membresías, sistema de suscripciones, software para gimnasios, software para barbería, gestión de alumnos, cobros recurrentes, recordatorios WhatsApp, software academias Perú, software academias México, software academias Latinoamérica, CRM academias, gestión de asistencia QR',
   image: `${siteConfig.url}/og-image.png`,
