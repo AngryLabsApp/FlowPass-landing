@@ -20,6 +20,15 @@ export type Disciplina = {
   wins: string[];
   faqs: { q: string; a: string }[];
   keywords: string;
+  /** Opcional: título y descripción para Google si la búsqueda real difiere del patrón "Software para <negocio>" */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Opcional: texto del H1 tras "Software para" (por defecto `negocio`) */
+  h1?: string;
+  /** Opcional: guía propia del rubro (contenido único para SEO). Solo funciones que FlowPass ya tiene. */
+  guia?: { title: string; intro: string; items: { h: string; p: string }[] };
+  /** Opcional: caso real de un cliente (con permiso). Contado por FlowPass, no es cita textual. */
+  caso?: { negocio: string; ciudad: string; logo?: string; antes: string; ahora: string[] };
 };
 
 export const disciplinas: Disciplina[] = [
@@ -105,9 +114,34 @@ export const disciplinas: Disciplina[] = [
     wins: ['Varios planes activos por alumno.', 'Caja del mes cuadrada sola: ingresos y gastos.', 'Recordatorios automáticos por WhatsApp.'],
     faqs: [
       { q: '¿Una alumna puede tener dos planes a la vez?', a: 'Sí, por ejemplo ballet y contemporáneo. Cada plan lleva su fecha y sus clases.' },
-      { q: '¿Mis alumnas tienen dónde ver su plan?', a: 'Sí. Cada una tiene su portal, con tu marca, para ver su plan y marcar asistencia.' }
+      { q: '¿Mis alumnas tienen dónde ver su plan?', a: 'Sí. Cada una tiene su portal, con tu marca, para ver su plan y marcar asistencia.' },
+      { q: '¿Sirve para ballet, salsa, urbano y otros estilos?', a: 'Sí. FlowPass no depende del estilo: creas un grupo por cada clase y nivel, con su horario, su lista y sus planes. Lo usan academias de danza, ballet, salsa, urbano y folklore.' },
+      { q: '¿Cómo marcan asistencia mis alumnas?', a: 'Con su pase QR desde la web o la app Android, o la registras tú desde el panel. Cada asistencia queda guardada y, si su plan es por paquete, se descuenta sola.' }
     ],
-    keywords: 'software academia de baile, sistema para academia de danza, app escuela de ballet'
+    keywords: 'software academia de baile, sistema para academia de danza, app escuela de ballet',
+    seoTitle: 'Software para academias de baile y danza | FlowPass',
+    seoDescription: 'App para gestionar tu academia de baile: alumnas, mensualidades, asistencia con QR y recordatorios de pago por WhatsApp. Perú, México y Latinoamérica.',
+    h1: 'academias de baile y danza',
+    guia: {
+      title: 'Cómo se ordena una academia de baile con FlowPass.',
+      intro: 'Ballet, salsa, urbano, contemporáneo o folklore: cada academia de danza mezcla grupos por nivel, alumnas con más de un plan y cobros que vencen en fechas distintas. Así lo lleva FlowPass, sin Excel ni cuaderno.',
+      items: [
+        { h: 'Grupos por estilo y nivel', p: 'Arma un grupo por clase (Ballet inicial, Salsa intermedio, Urbano kids) con su horario y su lista. Cada alumna ve en su portal a qué grupos va.' },
+        { h: 'Más de un plan por alumna', p: 'Una alumna puede llevar ballet y contemporáneo a la vez. Cada plan tiene su precio, sus clases y su fecha de vencimiento, sin mezclarse (desde Flow Lite).' },
+        { h: 'Asistencia con QR', p: 'La alumna marca su llegada con su pase QR desde la web o la app, o la registras tú en un toque. Ves quién viene seguido y quién se está alejando antes de que se vaya.' },
+        { h: 'Mensualidades y paquetes de clases', p: 'Cobra por mes, por trimestre o por paquete de clases. FlowPass descuenta cada asistencia y te avisa a quién le toca pagar.' },
+        { h: 'Recordatorios por WhatsApp', p: 'El recordatorio de pago sale solo, desde la API oficial de WhatsApp. Ya no tienes que escribirle a cada mamá o alumna una por una.' },
+        { h: 'Caja, vestuario y zapatillas', p: 'Registra ingresos, gastos y ventas de productos (vestuario, zapatillas, polos de la academia) con su inventario. La caja del mes cuadra sola.' },
+        { h: 'Reservas de cupo por clase', p: 'Si tus clases tienen cupo, las alumnas separan su lugar desde su portal y tú ves cuántas vienen (desde Flow Lite).' }
+      ]
+    },
+    caso: {
+      negocio: 'Legacy Studio',
+      ciudad: 'Arequipa, Perú',
+      logo: '/logos/12.webp',
+      antes: 'Antes de FlowPass, en Legacy Studio todo se hacía a mano y en Excel: la lista de alumnos, los cobros y la asistencia.',
+      ahora: ['Sus alumnos organizados en un solo lugar.', 'Check-in de asistencia en cada clase.', 'Cobros y vencimientos al día, sin hojas de cálculo.', 'Control de asistencia de todo su público actual.']
+    }
   },
   {
     slug: 'desarrollo-infantil',
