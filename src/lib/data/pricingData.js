@@ -168,9 +168,9 @@ export const plans = [
     freeTrial: false,
     flowyBeta: true,
     prices: {
-      mensual: { US: 40 },
-      trimestral: { US: 35 },
-      anual: { US: 30 },
+      mensual: { US: 30 },
+      trimestral: { US: 27 },
+      anual: { US: 24 },
     },
     teamSeats: 5, // null = ilimitados
     extraSiteFee: { PE: 30 }, // por sede adicional de ESTE tamaño; MX/US a consultar
@@ -203,9 +203,9 @@ export const plans = [
     freeTrial: false,
     flowyBeta: true,
     prices: {
-      mensual: { US: 70 },
-      trimestral: { US: 65 },
-      anual: { US: 52 },
+      mensual: { US: 50 },
+      trimestral: { US: 45 },
+      anual: { US: 40 },
     },
     teamSeats: 10, // null = ilimitados
     extraSiteFee: { PE: 50 }, // por sede adicional de ESTE tamaño; MX/US a consultar
@@ -235,9 +235,9 @@ export const plans = [
     freeTrial: false,
     flowyBeta: true,
     prices: {
-      mensual: { US: 110 },
-      trimestral: { US: 100 },
-      anual: { US: 82 },
+      mensual: { US: 90 },
+      trimestral: { US: 81 },
+      anual: { US: 72 },
     },
     teamSeats: 15, // null = ilimitados
     extraSiteFee: { PE: 100 }, // por sede adicional de ESTE tamaño; MX/US a consultar
@@ -267,8 +267,8 @@ export const plans = [
     freeTrial: false,
     flowyBeta: true,
     prices: {
-      mensual: { US: 150 },
-      trimestral: { US: 135 },
+      mensual: { US: 140 },
+      trimestral: { US: 126 },
       anual: { US: 112 },
     },
     teamSeats: 20, // null = ilimitados
