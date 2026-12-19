@@ -39,7 +39,7 @@
         </span>
         <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
       </h1>
-      <p class="sub">Tú enseñas. <strong>FlowPass</strong> y <strong>Flowy</strong>, tu <span class="ia">IA</span>, se encargan de lo administrativo.</p>
+      <p class="sub">Tú enseñas. <strong>FlowPass</strong> y <strong>Flowy</strong>, tu <span class="ia">IA</span>, se encargan de lo aburrido.</p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
