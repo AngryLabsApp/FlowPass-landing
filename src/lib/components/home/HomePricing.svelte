@@ -587,7 +587,8 @@
   thead th { font-family: var(--display); font-size: 16px; background: var(--panel); }
   tbody th { text-align: left; font-weight: 500; color: var(--fg-2); position: sticky; left: 0; background: var(--panel); min-width: 150px; }
   tr.grp th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); padding-top: 20px; position: static; }
-  .hl { background: color-mix(in srgb, #01f59e 12%, var(--panel)); }
+  tbody td { background: var(--panel); }
+  .hl, tbody td.hl { background: color-mix(in srgb, #01f59e 14%, var(--panel)); }
   .yes { color: var(--accent-text); font-weight: 700; }
   .nope { color: var(--fg-3); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
