@@ -60,7 +60,7 @@ export const faqMainEntity = [
     "name": "¿Cómo pago mi suscripción?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Con tarjeta de crédito o débito, con cobro automático en cada ciclo. El pago lo procesa dLocal, nuestra pasarela de pago. FlowPass no guarda datos de tu tarjeta ni ninguna información financiera. En Perú también aceptamos Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes en Pocket, +S/20 en Lite, +S/30 en Full y +S/50 en Ultra."
+      "text": "Con tarjeta de crédito o débito, en los 13 países donde atendemos, con cobro automático en cada ciclo, como cualquier suscripción digital. El pago lo procesa dLocal, nuestra pasarela de pago. FlowPass no guarda datos de tu tarjeta ni ninguna información financiera. Solo en Perú y en casos puntuales se puede coordinar el pago por Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes en Pocket, +S/20 en Lite, +S/30 en Full y +S/50 en Ultra."
     }
   },
   {
@@ -84,7 +84,7 @@ export const faqMainEntity = [
     "name": "¿Qué soporte ofrece FlowPass?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En FlowPass nos diferenciamos por nuestro soporte cercano y personalizado. Cuando trabajas con nosotros, tienes acceso directo a nuestros promotores/vendedores ante cualquier incidencia o duda. No eres un número más, somos un equipo que te acompaña en la digitalización de tu academia."
+      "text": "En FlowPass nos diferenciamos por nuestro soporte cercano y personalizado. Cuando trabajas con nosotros, hablas directo con nuestro equipo por WhatsApp ante cualquier incidencia o duda. No eres un número más, somos un equipo que te acompaña en la digitalización de tu academia."
     }
   }
 ];

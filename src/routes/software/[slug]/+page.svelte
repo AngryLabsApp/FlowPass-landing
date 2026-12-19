@@ -25,7 +25,7 @@
   // Preguntas propias de la disciplina + una común sobre precio
   const faqs = $derived([
     ...d.faqs,
-    { q: '¿Cuánto cuesta FlowPass?', a: 'Depende de cuántos alumnos activos tienes. Todos los planes traen las mismas funciones principales; los ves en la sección de precios de esta página.' }
+    { q: '¿Cuánto cuesta FlowPass?', a: 'Depende de cuántos alumnos activos tienes. Cada plan incluye todo lo del anterior y suma más alumnos, accesos para tu equipo y mensajes de WhatsApp; los ves en la sección de precios de esta página.' }
   ]);
   const otras = $derived(disciplinas.filter((x) => x.slug !== d.slug));
 

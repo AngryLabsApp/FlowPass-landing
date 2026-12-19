@@ -2,7 +2,7 @@
   import { onDestroy, onMount } from "svelte";
   import { page } from "$app/stores";
   import { z } from "zod";
-  import { siteConfig } from "$lib/config/site";
+  import { siteConfig, whatsappFor } from "$lib/config/site";
   import { createSignupAccount, loadSignupCountries, signupLandingPlanId, signupOpenFor, signupTrialDays } from "$lib/signup";
   import Turnstile from "$lib/components/Turnstile.svelte";
   import { plans } from "$lib/data/pricingData.js";
@@ -319,7 +319,7 @@
           {#if status === "error"}
             <p class="form-error" role="alert">
               {errorMsg}
-              {#if errorMsg.includes("WhatsApp")}<a href={siteConfig.social.whatsapp} target="_blank" rel="noopener">Escribir por WhatsApp</a>{/if}
+              {#if errorMsg.includes("WhatsApp")}<a href={whatsappFor(signupCountry($page.url.searchParams.get("pais"))).whatsapp} target="_blank" rel="noopener">Escribir por WhatsApp</a>{/if}
             </p>
           {/if}
 

@@ -17,7 +17,7 @@ const trialDays = signupTrialDays();
 const trialLine = trialDays
   ? `Prueba gratis de ${trialDays} días sin tarjeta, con registro directo en ${siteConfig.url}/registro desde Perú, México, Colombia, Argentina, Chile, Uruguay, Bolivia, Paraguay, Ecuador, Costa Rica, Guatemala, Panamá y República Dominicana. La prueba no incluye portal de alumnos, WhatsApp ni asistencia por geolocalización. También se puede agendar una asesoría 1:1 gratuita.`
   : "No hay período de prueba gratuito: antes de contratar se agenda una asesoría 1:1 gratuita.";
-const payLine = "Medio de pago por defecto: tarjeta de crédito o débito con cobro automático, procesado por dLocal (pasarela de pago). FlowPass no guarda datos de tarjetas ni ninguna información financiera. Solo en Perú también se acepta Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes (Pocket), +S/20 (Lite), +S/30 (Full) o +S/50 (Ultra).";
+const payLine = "Medio de pago: tarjeta de crédito o débito con cobro automático en cada ciclo (suscripción, como cualquier plataforma digital), procesado por dLocal (pasarela de pago), en todos los países donde se atiende. FlowPass no guarda datos de tarjetas ni ninguna información financiera. Solo en Perú y en casos puntuales se puede coordinar el pago por Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes (Pocket), +S/20 (Lite), +S/30 (Full) o +S/50 (Ultra).";
 
 export const prerender = true;
 
@@ -200,7 +200,7 @@ ${pricesNote}
 - **Flowy — asistente de IA propio (beta):** analiza los datos del negocio (asistencia, cobros, membresías) y responde preguntas en lenguaje natural para el dueño.
 - **Multi-sede flexible:** cada sede adicional paga según su propio tamaño (desde S/30), no según el plan de la sede principal.
 - **Portal del alumno con tu marca:** el alumno entra con su número por un link de WhatsApp desde la web, o usa la app Android.
-- **Soporte cercano y personalizado:** acceso directo a promotores/vendedores del equipo FlowPass, sin ticketing frío.
+- **Soporte cercano y personalizado:** se habla directo con el equipo FlowPass por WhatsApp, sin ticketing frío.
 
 ## Planes disponibles
 Cada plan incluye todo lo del plan anterior; sube el número de alumnos, accesos para el equipo, mensajes de WhatsApp y el nivel de soporte.
@@ -234,7 +234,8 @@ ${renderFaq()}
 - Instagram: ${siteConfig.social.instagram}
 - TikTok: ${siteConfig.social.tiktok}
 - Facebook: ${siteConfig.social.facebook}
-- WhatsApp directo: ${siteConfig.social.whatsapp}
+- WhatsApp Perú (academias de Perú): ${siteConfig.phones.PE.whatsapp}
+- WhatsApp México y LATAM (México y el resto de países): ${siteConfig.phones.MX.whatsapp}
 
 ## Blog FlowPass (artículos completos)
 ${posts.map((p) => `### ${p.title}\nURL: ${siteConfig.url}/blog/${p.slug}\nPublicado: ${p.date} · Autor: ${p.author}${p.authorRole ? ` (${p.authorRole})` : ""}\nResumen: ${p.resumen}\n\n${p.text}`).join("\n\n")}

@@ -13,8 +13,13 @@ const whatsappContact = (code: string, flag: string, label: string, raw: string,
 
 const PHONES = {
   PE: whatsappContact('PE', '🇵🇪', 'Perú', '51977854515', '+51 977 854 515'),
-  MX: whatsappContact('MX', '🇲🇽', 'México', '525536506130', '+52 55 3650 6130')
+  MX: whatsappContact('MX', '🇲🇽', 'México y LATAM', '525536506130', '+52 55 3650 6130')
 };
+
+/** Canal comercial por país: Perú → equipo Perú; México y el resto de países → equipo México. */
+export function whatsappFor(country: string | null | undefined) {
+  return (country ?? '').toUpperCase() === 'PE' ? PHONES.PE : PHONES.MX;
+}
 
 export const siteConfig = {
   name: 'FlowPass',

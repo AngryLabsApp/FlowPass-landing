@@ -17,7 +17,7 @@
   <div class="hero-photo" style={`--photo:url(${heroPhoto})`}>
     <div class="media" role="img" aria-label="Dueña de un estudio de danza haciendo las cuentas del mes a mano, de noche, en su casa"></div>
     <div class="copy">
-      <p class="kicker">Academias, gimnasios y estudios · Perú, México y Colombia</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias, gimnasios y estudios de Latinoamérica</p>
       <h1>Tú enfócate en tu negocio. <span>Nosotros, en la operación.</span></h1>
       <p class="sub">Cobrar, recordar, anotar y emitir comprobantes. Cada mes, lo mismo. FlowPass lo hace por ti.</p>
       <div class="ctas">
@@ -27,6 +27,8 @@
         </a>
         <a class="btn pill-white" href="#features">Ver la plataforma</a>
       </div>
+      <!-- Sello de IA: lleva a la sección de Flowy. -->
+      <a class="ai-chip" href="#flowy"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 4.6 2.4 6.9 7 7.5-4.6.6-6.6 2.9-7 7.5-.4-4.6-2.4-6.9-7-7.5 4.6-.6 6.6-2.9 7-7.5Z"/><path d="M19 15.5c.2 1.9 1 2.8 2.8 3-1.8.2-2.6 1.1-2.8 3-.2-1.9-1-2.8-2.8-3 1.8-.2 2.6-1.1 2.8-3Z"/></svg></span>Incluye Flowy, tu asistente con IA</a>
       <p class="trust">Sin permanencia · Operativo 24/7 · Soporte 1 a 1</p>
       <!-- Sello de Meta: sutil, como una línea más de confianza. -->
       <MetaBadge inline class="hero-meta" />
@@ -62,6 +64,33 @@
     background: #09090f;
   }
   .play-cel { display: none; }
+  .ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 18px 0 0;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: rgba(9, 9, 15, 0.45);
+    border: 1px solid rgba(1, 245, 158, 0.45);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .ai-chip span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #01f59e, #8b63ff);
+    color: #09090f;
+  }
+  .ai-chip:hover { border-color: #01f59e; transform: translateY(-1px); }
   .copy :global(.hero-meta) { display: flex; width: fit-content; margin-top: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
   .media {
     position: absolute;
@@ -86,11 +115,21 @@
   }
   .copy { padding: clamp(24px, 4vw, 48px); max-width: 760px; color: #fff; }
   .kicker {
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .kicker .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #01f59e;
+    box-shadow: 0 2px 8px rgba(1, 245, 158, 0.55);
   }
   h1 { font-size: clamp(30px, 5.6vw, 76px); margin-top: 16px; color: #fff; }
   h1 span { display: block; color: #01f59e; }
@@ -116,8 +155,11 @@
     .hero-photo::after { display: none; }
     .copy :global(.hero-meta) { font-size: 10.5px; margin-top: 6px; }
     .copy { padding: 0 22px 26px; margin-top: -36px; position: relative; }
-    .kicker { font-size: 10.5px; letter-spacing: 0.1em; }
-    h1 { font-size: clamp(28px, 8.4vw, 36px); margin-top: 10px; }
+    .kicker { font-size: 13px; gap: 8px; align-items: baseline; }
+    .kicker .dot { width: 7px; height: 7px; transform: translateY(-1px); }
+    .ai-chip { font-size: 12.5px; margin: 14px 0 0; padding: 5px 12px 5px 6px; }
+    .ai-chip span { width: 20px; height: 20px; }
+    h1 { font-size: clamp(28px, 8.4vw, 36px); margin-top: 16px; }
     .sub { font-size: 14px; margin-top: 12px; }
     .ctas { margin-top: 22px; }
     .ctas { gap: 8px; }

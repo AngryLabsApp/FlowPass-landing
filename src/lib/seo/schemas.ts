@@ -56,14 +56,14 @@ function organizationSchema() {
       { "@type": "Country", name: "Ecuador" },
       { "@type": "Country", name: "Bolivia" }
     ],
-    // Un punto de contacto por país donde tenemos equipo; Perú atiende al resto de LatAm.
+    // Perú atiende Perú; México atiende México y el resto de países.
     contactPoint: [
       {
         "@type": "ContactPoint",
         telephone: `+${siteConfig.phones.PE.raw}`,
         contactType: "customer service",
         email: siteConfig.email,
-        areaServed: ["PE", "CO", "CL", "AR", "EC", "BO"],
+        areaServed: "PE",
         availableLanguage: ["Spanish"]
       },
       {
@@ -71,7 +71,7 @@ function organizationSchema() {
         telephone: `+${siteConfig.phones.MX.raw}`,
         contactType: "customer service",
         email: siteConfig.email,
-        areaServed: "MX",
+        areaServed: ["MX", "CO", "AR", "CL", "UY", "BO", "EC", "PY", "CR", "GT", "PA", "DO"],
         availableLanguage: ["Spanish"]
       }
     ],
