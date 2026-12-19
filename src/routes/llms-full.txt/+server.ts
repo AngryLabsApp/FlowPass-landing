@@ -17,7 +17,7 @@ const trialDays = signupTrialDays();
 const trialLine = trialDays
   ? `Prueba gratis de ${trialDays} días sin tarjeta, con registro directo en ${siteConfig.url}/registro desde Perú, México, Colombia, Argentina, Chile, Uruguay, Bolivia, Paraguay, Ecuador, Costa Rica, Guatemala, Panamá y República Dominicana. La prueba no incluye portal de alumnos, WhatsApp ni asistencia por geolocalización. También se puede agendar una asesoría 1:1 gratuita.`
   : "No hay período de prueba gratuito: antes de contratar se agenda una asesoría 1:1 gratuita.";
-const payLine = "Medio de pago por defecto: tarjeta de crédito o débito con cobro automático, procesado por dLocal (pasarela de pago). FlowPass no guarda datos de tarjetas ni ninguna información financiera. Solo en Perú también se acepta Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes (Pocket), +S/20 (Lite), +S/30 (Full) o +S/50 (Ultra).";
+const payLine = "Medio de pago: tarjeta de crédito o débito con cobro automático en cada ciclo (suscripción, como cualquier plataforma digital), procesado por dLocal (pasarela de pago), en todos los países donde se atiende. FlowPass no guarda datos de tarjetas ni ninguna información financiera. Solo en Perú y en casos puntuales se puede coordinar el pago por Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes (Pocket), +S/20 (Lite), +S/30 (Full) o +S/50 (Ultra).";
 
 export const prerender = true;
 

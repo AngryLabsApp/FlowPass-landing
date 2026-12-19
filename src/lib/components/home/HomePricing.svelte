@@ -277,7 +277,7 @@
         <p class="pay-pe">Se cobra en USD; dLocal puede mostrarlo en tu moneda local al pagar.</p>
       {/if}
       {#if country === 'PE'}
-        <p class="pay-pe">En Perú también aceptamos Yape, Plin o transferencia, con un cargo adicional por gestión (desde +S/10 al mes, según tu plan). Con tarjeta te olvidas de pagar cada mes y no pagas nada extra.</p>
+        <p class="pay-pe">Solo en Perú y en casos puntuales se puede coordinar el pago por Yape, Plin o transferencia, con un cargo adicional por gestión (desde +S/10 al mes, según tu plan). Con tarjeta te olvidas de pagar cada mes y no pagas nada extra.</p>
       {/if}
     </div>
   </div>
