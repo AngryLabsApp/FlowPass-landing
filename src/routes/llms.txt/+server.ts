@@ -68,7 +68,8 @@ ${posts.map((p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.resumen}`).join(
 
 ## Contacto
 - Email: ${siteConfig.email}
-- WhatsApp: ${siteConfig.phoneFormatted} (${siteConfig.social.whatsapp})
+- WhatsApp Perú (academias de Perú): ${siteConfig.phones.PE.formatted} (${siteConfig.phones.PE.whatsapp})
+- WhatsApp México y LATAM (México y el resto de países): ${siteConfig.phones.MX.formatted} (${siteConfig.phones.MX.whatsapp})
 - Instagram: ${siteConfig.social.instagram}
 - TikTok: ${siteConfig.social.tiktok}
 - Facebook: ${siteConfig.social.facebook}

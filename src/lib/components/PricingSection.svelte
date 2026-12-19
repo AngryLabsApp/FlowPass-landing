@@ -106,7 +106,7 @@
 
   // WhatsApp destino según el país seleccionado en el selector de precios.
   // PE→número Perú, MX→número México, US/otros→fallback PE.
-  $: contactPhone = siteConfig.phones[selectedCountry.code] ?? siteConfig.phones.PE;
+  $: contactPhone = siteConfig.phones[selectedCountry.code] ?? siteConfig.phones.MX;
   $: whatsappLink = `${contactPhone.whatsapp}?text=¡Hola!%20Quisiera%20conocer%20cómo%20FlowPass%20puede%20ayudar%20a%20mi%20academia.`;
   $: enterpriseLink = `${contactPhone.whatsapp}?text=¡Hola!%20Estoy%20interesado%20en%20Flow%20Enterprise%20para%20mi%20cadena.`;
 
