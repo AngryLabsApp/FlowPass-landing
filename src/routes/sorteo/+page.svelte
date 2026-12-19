@@ -12,6 +12,7 @@
   import { parsePhoneNumberFromString } from 'libphonenumber-js';
   import logo from '$lib/assets/icons/logo-icon.svg';
   import { siteConfig } from '$lib/config/site';
+  import { ArrowLeft } from '@lucide/svelte';
 
   const EVENTO = 'Copa Domus 2026';
   const FECHAS = '5, 6 y 8 de diciembre';
@@ -95,6 +96,8 @@
 
 <div class="sr">
   <main class="col">
+    <a class="back" href="/links"><ArrowLeft size={16} strokeWidth={2.4} /> Volver</a>
+
     <section class="pass" aria-labelledby="title">
       <div class="top">
         <img class="pass-logo" src={logo} alt="FlowPass" width="1042" height="332" />
@@ -215,6 +218,22 @@
     font-family: 'OktahNeue', 'Inter', system-ui, sans-serif;
   }
   .col { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; }
+
+  .back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px -4px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .back:hover { color: var(--violet); background: rgba(83, 29, 216, 0.08); }
 
   /* Mismo "pase" que /links */
   .pass {
