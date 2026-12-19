@@ -38,7 +38,7 @@
         </span>
         <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
       </h1>
-      <p class="sub">Cobros, asistencia, recordatorios por WhatsApp y mucho más, con <span class="ia">inteligencia artificial</span>. <strong>FlowPass lo hace por ti.</strong></p>
+      <p class="sub">Cobros, asistencia y WhatsApp, con <span class="ia">IA</span>. <strong>FlowPass lo hace por ti.</strong></p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
