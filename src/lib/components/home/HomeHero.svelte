@@ -5,6 +5,19 @@
   import PlayIcon from '$lib/components/PlayIcon.svelte';
   import PlayBadge from '$lib/components/PlayBadge.svelte';
   import MetaBadge from '$lib/components/MetaBadge.svelte';
+  import { onMount } from 'svelte';
+
+  // El rubro del titular va rotando: cada visitante ve el suyo. Pasa por las disciplinas con clientes reales
+  // y cierra en "negocio" (sirve para todos). Solo disciplinas con clientes reales. Cada una debe entrar en una línea a 360 px.
+  const rubros = ['academia de baile', 'dojo', 'escuela de fútbol', 'escuela de música', 'academia de vóley', 'escuela de idiomas', 'club de natación', 'gimnasio de box', 'academia de básquet', 'escuela de patinaje', 'centro fitness', 'negocio'];
+  let idx = $state(0);
+
+  onMount(() => {
+    // Sin animaciones: se queda en "negocio", que sirve para todos.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { idx = rubros.length - 1; return; }
+    const t = setInterval(() => { if (!document.hidden) idx = (idx + 1) % rubros.length; }, 2200);
+    return () => clearInterval(t);
+  });
 </script>
 
 <svelte:head>
@@ -17,9 +30,16 @@
   <div class="hero-photo" style={`--photo:url(${heroPhoto})`}>
     <div class="media" role="img" aria-label="Dueña de un estudio de danza haciendo las cuentas del mes a mano, de noche, en su casa"></div>
     <div class="copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias, gimnasios y estudios de Latinoamérica</p>
-      <h1>Tú enfócate en tu negocio. <span>Nosotros, en la operación.</span></h1>
-      <p class="sub">Cobrar, recordar, anotar y emitir comprobantes. Cada mes, lo mismo. FlowPass lo hace por ti.</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias de todas las disciplinas en Latinoamérica</p>
+      <h1>
+        <span class="sr-only">Gestionar tu negocio nunca fue tan fácil.</span>
+        <span class="l1" aria-hidden="true">Gestionar tu</span>
+        <span class="rot" aria-hidden="true">
+          {#each rubros as r, i (r)}<span class:on={i === idx}>{r}</span>{/each}
+        </span>
+        <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
+      </h1>
+      <p class="sub">Tú enseñas. <strong>FlowPass</strong> y <strong>Flowy</strong>, tu asistente de <span class="ia">IA</span>, se encargan de lo aburrido: el trabajo administrativo.</p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
@@ -28,7 +48,7 @@
         <a class="btn pill-white" href="#features">Ver la plataforma</a>
       </div>
       <!-- Sello de IA: lleva a la sección de Flowy. -->
-      <a class="ai-chip" href="#flowy"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 4.6 2.4 6.9 7 7.5-4.6.6-6.6 2.9-7 7.5-.4-4.6-2.4-6.9-7-7.5 4.6-.6 6.6-2.9 7-7.5Z"/><path d="M19 15.5c.2 1.9 1 2.8 2.8 3-1.8.2-2.6 1.1-2.8 3-.2-1.9-1-2.8-2.8-3 1.8-.2 2.6-1.1 2.8-3Z"/></svg></span>Incluye Flowy, tu asistente con IA</a>
+      <a class="ai-chip" href="#flowy"><span><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 4.6 2.4 6.9 7 7.5-4.6.6-6.6 2.9-7 7.5-.4-4.6-2.4-6.9-7-7.5 4.6-.6 6.6-2.9 7-7.5Z"/><path d="M19 15.5c.2 1.9 1 2.8 2.8 3-1.8.2-2.6 1.1-2.8 3-.2-1.9-1-2.8-2.8-3 1.8-.2 2.6-1.1 2.8-3Z"/></svg></span>Mira a Flowy en acción</a>
       <p class="trust">Sin permanencia · Operativo 24/7 · Soporte 1 a 1</p>
       <!-- Sello de Meta: sutil, como una línea más de confianza. -->
       <MetaBadge inline class="hero-meta" />
@@ -131,9 +151,31 @@
     background: #01f59e;
     box-shadow: 0 2px 8px rgba(1, 245, 158, 0.55);
   }
-  h1 { font-size: clamp(30px, 5.6vw, 76px); margin-top: 16px; color: #fff; }
-  h1 span { display: block; color: #01f59e; }
+  h1 { font-size: clamp(30px, 4.6vw, 66px); margin-top: 16px; color: #fff; }
+  h1 > span { display: block; }
+  /* El rubro va en su propia línea: los largos ("academia de baile") no empujan el resto. */
+  .l3 { color: #01f59e; }
+  /* Rubro rotando: todas las palabras en la misma celda (el ancho no salta); entra la activa. */
+  h1 > .rot { display: grid; justify-items: start; }
+  .rot > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: #01f59e;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  }
+  .rot > span.on { opacity: 1; transform: none; filter: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .rot > span { transition: none; } }
   .sub { margin-top: 18px; font-size: 18px; max-width: 46ch; color: rgba(255, 255, 255, 0.86); }
+  .sub strong { color: #fff; font-weight: 700; white-space: nowrap; }
+  .sub .ia { color: #01f59e; font-weight: 600; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .trust { margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
   /* Sutil a propósito: no compite con los dos botones. */
