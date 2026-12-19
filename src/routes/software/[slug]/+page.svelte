@@ -19,8 +19,8 @@
   const d = $derived(data.d);
   const url = $derived(`${siteConfig.url}/software/${d.slug}`);
   const foto = $derived(Object.entries(fotos).find(([k]) => k.endsWith(`/${d.slug}.webp`))?.[1]);
-  const title = $derived(`Software para ${d.negocio} · FlowPass`);
-  const description = $derived(`${d.sub} Para Perú, México y Latinoamérica.`.slice(0, 160));
+  const title = $derived(d.seoTitle ?? `Software para ${d.negocio} · FlowPass`);
+  const description = $derived(d.seoDescription ?? `${d.sub} Para Perú, México y Latinoamérica.`.slice(0, 160));
 
   // Preguntas propias de la disciplina + una común sobre precio
   const faqs = $derived([
@@ -73,7 +73,7 @@
     <div class="hero-card" class:has-photo={foto} style={foto ? `--photo:url(${foto})` : ''}>
       {#if foto}<div class="media" role="img" aria-label={`Dueño de un negocio de ${d.name.toLowerCase()} haciendo las cuentas a mano, de noche`}></div>{/if}
       <div class="copy">
-        <h1>Software para <span>{d.negocio}.</span></h1>
+        <h1>Software para <span>{d.h1 ?? d.negocio}.</span></h1>
         <p class="sub">{d.sub}</p>
         <div class="ctas">
           <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick(`disciplina_${d.slug}`)}>
@@ -108,12 +108,40 @@
     </BookFlip>
   </section>
 
+  {#if d.guia}
+    <section class="wrap guia" aria-labelledby="guia-title">
+      <h2 id="guia-title" class="sec-title">{d.guia.title}</h2>
+      <p class="guia-intro">{d.guia.intro}</p>
+      <div class="guia-grid">
+        {#each d.guia.items as it (it.h)}
+          <article><h3>{it.h}</h3><p>{it.p}</p></article>
+        {/each}
+      </div>
+    </section>
+  {/if}
+
   <!-- Todas las funciones, con los textos del rubro -->
   {#key d.slug}
     <PlatformTabs who={d.who} title={`Todas las funciones para ${d.negocio}.`} />
   {/key}
 
   <!-- Prueba social justo después de ver lo que hace -->
+  {#if d.caso}
+    <section class="wrap" aria-labelledby="caso-title">
+      <div class="caso">
+        <div class="caso-head">
+          {#if d.caso.logo}<img src={d.caso.logo} alt={`Logo de ${d.caso.negocio}`} width="120" height="80" loading="lazy" />{/if}
+          <div>
+            <p class="eyebrow">Caso real</p>
+            <h2 id="caso-title">{d.caso.negocio} <span>· {d.caso.ciudad}</span></h2>
+          </div>
+        </div>
+        <p class="caso-antes">{d.caso.antes}</p>
+        <p class="label">Hoy, con FlowPass</p>
+        <ul class="list-good">{#each d.caso.ahora as x (x)}<li>{x}</li>{/each}</ul>
+      </div>
+    </section>
+  {/if}
   <Testimonials />
 
   <!-- Precios: siempre en cada página por disciplina (misma sección que la home) -->
@@ -198,6 +226,20 @@
   .good .label { color: var(--accent-text); }
   .side ul { margin-top: 16px; gap: 12px; font-size: 15.5px; }
 
+
+  .guia-intro { margin-top: 14px; max-width: 70ch; color: var(--fg-2); font-size: 17px; }
+  .guia-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .guia-grid article { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--panel); }
+  .guia-grid h3 { font-size: 17px; font-weight: 700; }
+  .guia-grid p { margin-top: 8px; color: var(--fg-2); font-size: 15px; }
+
+  .caso { border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 40px); background: var(--panel); display: grid; gap: 16px; }
+  .caso-head { display: flex; align-items: center; gap: 18px; }
+  .caso-head img { width: 96px; height: auto; object-fit: contain; border-radius: 12px; background: #fff; padding: 6px; }
+  .caso h2 { font-size: clamp(22px, 3vw, 32px); }
+  .caso h2 span { color: var(--fg-3); font-weight: 500; font-size: 0.7em; }
+  .caso-antes { color: var(--fg-2); font-size: 17px; max-width: 62ch; }
+  .caso ul { gap: 10px; font-size: 15.5px; }
 
   .faq-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
   .faq-sec .sec-title { font-size: clamp(26px, 3.4vw, 40px); }
