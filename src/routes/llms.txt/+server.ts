@@ -11,7 +11,7 @@ import { signupTrialDays } from "$lib/signup";
 // Prueba gratis y registro directo: salen de la misma config que la web (PUBLIC_SIGNUP).
 const trialDays = signupTrialDays();
 const trialLine = trialDays
-  ? `Prueba gratis de ${trialDays} días sin tarjeta (Perú y México, con registro directo en ${siteConfig.url}/registro). También se puede agendar una asesoría 1:1 gratuita.`
+  ? `Prueba gratis de ${trialDays} días sin tarjeta, con registro directo en ${siteConfig.url}/registro desde Perú, México, Colombia, Argentina, Chile, Uruguay, Bolivia, Paraguay, Ecuador, Costa Rica, Guatemala, Panamá y República Dominicana. La prueba no incluye portal de alumnos, WhatsApp ni asistencia por geolocalización. También se puede agendar una asesoría 1:1 gratuita.`
   : "No hay período de prueba gratuito: antes de contratar se agenda una asesoría 1:1 gratuita.";
 const payLine = "Medio de pago por defecto: tarjeta de crédito o débito con cobro automático, procesado por dLocal (pasarela de pago). FlowPass no guarda datos de tarjetas ni ninguna información financiera. Solo en Perú también se acepta Yape, Plin o transferencia, con un cargo adicional por gestión: +S/10 al mes (Pocket), +S/20 (Lite), +S/30 (Full) o +S/50 (Ultra).";
 
@@ -34,7 +34,7 @@ Diferenciales clave:
 - Apps publicadas en Google Play (Android): una para el negocio (${siteConfig.playStore}) y otra para sus alumnos (${siteConfig.playStoreAlumnos}).
 - Recordatorios automáticos de pago vía WhatsApp con conexión oficial a la API de WhatsApp Business (Meta), lo que asegura la entrega y evita bloqueos que sí ocurren con soluciones no oficiales. Hoy los mensajes salen desde el número oficial de FlowPass; próximamente cada cliente podrá enviarlos desde su propio número verificado.
 - Flowy: asistente de IA entrenado con datos del negocio (beta).
-- Uso real (diciembre 2026): más de 50 academias activas en Perú y México, más de 7,800 alumnos gestionados y más de 100 mil asistencias registradas en 2026.
+- Uso real (diciembre 2026): más de 50 academias activas en Perú, México y Colombia, más de 7,800 alumnos gestionados y más de 100 mil asistencias registradas en 2026.
 - Multi-sede: cada sede adicional es independiente (sus propios alumnos, mensajes y accesos) y se paga según su tamaño, desde S/30 al mes.
 - Cada plan incluye todo lo del plan anterior, con más alumnos, accesos y mensajes. Desde Flow Lite: tienda online (los clientes ven los productos por un link y separan su pedido; el pago lo coordina el negocio) y agenda de reservas (cada clase con cupos que los alumnos separan).
 - Portal del alumno con el logo y colores del negocio: marca asistencia, ve su plan y su pase de acceso con QR, desde la web o la app Android.
