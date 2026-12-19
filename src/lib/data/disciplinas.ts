@@ -73,7 +73,10 @@ export const disciplinas: Disciplina[] = [
       { q: '¿Sirve para paquetes de clases, no solo mensualidades?', a: 'Sí. Puedes crear planes por número de sesiones (por ejemplo 4 u 8 clases) y FlowPass descuenta cada asistencia.' },
       { q: '¿Mis profesores pueden usarlo?', a: 'Sí. Cada plan incluye accesos para tu equipo, con su propio usuario.' }
     ],
-    keywords: 'software escuela de música, sistema para academia de música, control de clases de música'
+    keywords: 'software escuela de música, sistema para academia de música, control de clases de música',
+    // Search Console dic-2026: posición 6 con 91 impresiones y 0 clics → título y descripción más concretos.
+    seoTitle: 'Software para escuelas de música: clases, paquetes y pagos | FlowPass',
+    seoDescription: 'Controla clases por instrumento, paquetes de sesiones y mensualidades de tu escuela de música. Recordatorios de pago por WhatsApp. Prueba 14 días gratis.'
   },
   {
     slug: 'escuelas-de-natacion',
