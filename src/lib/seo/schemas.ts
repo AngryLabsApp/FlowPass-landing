@@ -23,9 +23,12 @@ function organizationSchema() {
     legalName: siteConfig.legal.name,
     taxID: siteConfig.legal.ruc,
     url: siteConfig.url,
+    // Logo cuadrado (el mismo de la PWA). /logo.png no existe.
     logo: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/logo.png`
+      url: `${siteConfig.url}/web-app-manifest-512x512.png`,
+      width: 512,
+      height: 512
     },
     email: siteConfig.email,
     telephone: `+${siteConfig.phone}`,
@@ -86,7 +89,9 @@ function organizationSchema() {
       siteConfig.social.instagram,
       siteConfig.social.facebook,
       siteConfig.social.tiktok,
-      siteConfig.social.google
+      siteConfig.social.google,
+      siteConfig.playStore,
+      siteConfig.playStoreAlumnos
     ]
   };
 }
@@ -163,11 +168,10 @@ function softwareApplicationSchema(currentDate: string) {
     operatingSystem: "Web, Android",
     description: homeSEO.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
+    logo: `${siteConfig.url}/web-app-manifest-512x512.png`,
     image: homeSEO.image,
-    screenshot: `${siteConfig.url}/screenshots/dashboard.jpg`,
+    screenshot: `${siteConfig.url}/og-image.png`,
     softwareVersion: "1.0",
-    releaseNotes: `${siteConfig.url}/actualizaciones`,
     // App Android publicada en Google Play (la web sigue sin requerir instalación).
     downloadUrl: siteConfig.playStore,
     installUrl: siteConfig.url,
