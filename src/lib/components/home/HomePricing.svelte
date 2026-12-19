@@ -588,7 +588,12 @@
   tbody th { text-align: left; font-weight: 500; color: var(--fg-2); position: sticky; left: 0; background: var(--panel); min-width: 150px; }
   tr.grp th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); padding-top: 20px; position: static; }
   tbody td { background: var(--panel); }
-  .hl, tbody td.hl { background: color-mix(in srgb, #01f59e 14%, var(--panel)); }
+  /* Plan elegido: solo su columna se pinta, con bordes laterales verdes y cabecera verde sólida. */
+  .hl, tbody td.hl { background: color-mix(in srgb, #01f59e 16%, var(--panel)); color: var(--fg); font-weight: 600; box-shadow: inset 2px 0 0 #01f59e, inset -2px 0 0 #01f59e; }
+  tbody tr:last-child td.hl { box-shadow: inset 2px 0 0 #01f59e, inset -2px 0 0 #01f59e, inset 0 -2px 0 #01f59e; }
+  thead th.hl { background: #01f59e; color: #0b0b12; box-shadow: none; border-radius: 12px 12px 0 0; }
+  thead th:not(.hl) .col-pick { border: 1px solid var(--line); }
+  thead th:not(.hl) .col-pick:hover { border-color: #01f59e; text-decoration: none; }
   .yes { color: var(--accent-text); font-weight: 700; }
   .nope { color: var(--fg-3); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -697,6 +702,10 @@
     tr.same td { display: none; }
     tr.same td:nth-of-type(1) { display: block; grid-column: 1 / -1; background: none; }
     tr.grp th { padding: 14px 14px 2px; font-size: 10px; color: var(--accent-text); }
+    /* Celular: la celda del plan elegido es una pastilla verde, sin bordes de columna. */
+    .hl, tbody td.hl, tbody tr:last-child td.hl { box-shadow: none; border-radius: 8px; margin: 0 2px 6px; padding: 4px 2px; }
+    thead th.hl { border-radius: 10px; margin: 6px 2px; padding: 4px 2px; }
+    thead th .col-pick { padding: 6px 4px; width: 100%; }
     .compare summary { padding: 12px 16px; font-size: 13px; }
     .cmp-sum b { font-size: 16px; }
     .cmp-ico { width: 34px; height: 34px; border-radius: 10px; }
