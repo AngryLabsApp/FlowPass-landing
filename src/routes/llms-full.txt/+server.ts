@@ -8,6 +8,9 @@ import { faqMainEntity } from "$lib/seo/faqSchema";
 import { posts } from "$lib/blog";
 import { plans, whatsappPackages } from "$lib/data/pricingData.js";
 import { signupTrialDays } from "$lib/signup";
+import { env } from "$env/dynamic/public";
+import { parseLivePricing, type LivePricingResult } from "$lib/livePricingParse";
+import { COUNTRY_NAMES } from "$lib/utils/country";
 
 // Prueba gratis y registro directo: salen de la misma config que la web (PUBLIC_SIGNUP).
 const trialDays = signupTrialDays();
@@ -31,7 +34,45 @@ const CYCLE_LABEL: Record<string, string> = {
   anual: "Anual"
 };
 
-function renderPlan(plan: any): string {
+/**
+ * Precios por país del Admin (GET /signup/pricing), los mismos que muestra la web. Se leen al compilar
+ * (la página se prerenderiza): un cambio de precio llega a este archivo en el siguiente deploy.
+ * null = API caída o sin URL → se usa el respaldo USD de `pricingData.js`.
+ */
+async function loadLivePrices(fetchFn: typeof fetch): Promise<LivePricingResult | null> {
+  if (!env.PUBLIC_API_URL) return null;
+  try {
+    const res = await fetchFn(`${env.PUBLIC_API_URL.replace(/\/$/, "")}/signup/pricing`, { signal: AbortSignal.timeout(10000) });
+    return res.ok ? parseLivePricing(await res.json()) : null;
+  } catch {
+    return null;
+  }
+}
+
+const fmt = (n: number) => String(Math.round(n * 100) / 100);
+
+/** Precios del plan por ciclo y país: del API si llegó, si no el respaldo USD. */
+function planPrices(plan: any, live: LivePricingResult | null): Record<string, Record<string, number>> | null {
+  if (!live) return plan.prices ?? null;
+  const fromApi = live.grid[plan.id];
+  if (!fromApi) return plan.prices ?? null;
+  const order = ["PE", "MX", ...live.available.filter((k) => k !== "PE" && k !== "MX" && k !== "US").sort(), "US"];
+  const out: Record<string, Record<string, number>> = {};
+  for (const cycle of ["mensual", "trimestral", "anual"]) {
+    const byCountry = fromApi[cycle];
+    if (!byCountry) continue;
+    out[cycle] = {};
+    for (const k of order) if (byCountry[k]) out[cycle][k] = byCountry[k];
+  }
+  return out;
+}
+
+function currencyLabel(key: string, live: LivePricingResult | null): string {
+  if (!live) return CURRENCY[key] ?? key;
+  return `${COUNTRY_NAMES[key] ?? key} ${live.currencies[key] ?? ""}`.trim();
+}
+
+function renderPlan(plan: any, live: LivePricingResult | null, prevPlan?: any): string {
   const header = `### ${plan.name} — ${plan.tagline}`;
   const scope = plan.activeStudents
     ? `- Alcance: ${plan.activeStudents}${plan.registeredStudents ? ` · ${plan.registeredStudents}` : ""}`
@@ -43,22 +84,27 @@ function renderPlan(plan: any): string {
   let priceBlock = "";
   if (plan.quoteBased) {
     priceBlock = "- Precio: bajo evaluación (contactar equipo comercial).";
-  } else if (plan.prices) {
-    const rows: string[] = ["- Precios (por mes, según ciclo y país):"];
-    for (const cycle of Object.keys(plan.prices)) {
-      const perCountry = Object.entries(plan.prices[cycle])
-        .map(([c, v]) => `${CURRENCY[c] ?? c} ${v}`)
+  } else if (planPrices(plan, live)) {
+    const prices = planPrices(plan, live)!;
+    const rows: string[] = ["- Precios (equivalente por mes, según ciclo y país; impuestos incluidos):"];
+    for (const cycle of Object.keys(prices)) {
+      const perCountry = Object.entries(prices[cycle])
+        .map(([c, v]) => `${currencyLabel(c, live)} ${fmt(v as number)}`)
         .join(" · ");
       rows.push(`  - ${CYCLE_LABEL[cycle] ?? cycle}: ${perCountry}`);
     }
     priceBlock = rows.join("\n");
   }
 
-  const featLines = (plan.features ?? [])
+  // Cada plan incluye todo lo del anterior: se dice explícito y se listan solo las novedades.
+  const prev = prevPlan ? new Set((prevPlan.features ?? []).filter((f: any) => f.included).map((f: any) => f.label)) : null;
+  const feats = (plan.features ?? []).filter((f: any) => !prev || (f.included && !prev.has(f.label)));
+  const featTitle = prev && !plan.quoteBased ? `- Incluye todo lo de ${prevPlan.name}, más:` : "- Features:";
+  const featLines = feats
     .map((f: any) => `  - ${f.included ? "[incluido]" : "[no incluido]"} ${f.label}`)
     .join("\n");
 
-  return [header, scope, waLine, priceBlock, "- Features:", featLines]
+  return [header, scope, waLine, priceBlock, featTitle, featLines]
     .filter(Boolean)
     .join("\n");
 }
@@ -83,8 +129,12 @@ function renderFaq(): string {
   return [header, "", ...items].join("\n\n");
 }
 
-export const GET: RequestHandler = async () => {
+export const GET: RequestHandler = async ({ fetch }) => {
   const base = siteConfig.url;
+  const live = await loadLivePrices(fetch);
+  const pricesNote = live
+    ? `- Precios en moneda local de cada país (${live.available.filter((k) => k !== "US").map((k) => COUNTRY_NAMES[k] ?? k).join(", ")}); "Otros países" se cobra en USD. Son los mismos precios que muestra ${base}/#precios.`
+    : "- Los precios de esta guía están en USD. El sitio muestra la moneda local (PEN en Perú, MXN en México) según el país del visitante; en otros países se cobra en USD.";
 
   const intro = `# FlowPass — Guía completa para modelos de IA
 
@@ -113,7 +163,7 @@ FlowPass es una plataforma web (SaaS multi-tenant) que centraliza la operación 
 - Recordatorios automáticos de pago vía WhatsApp.
 - Reportes descargables y panel de estadísticas.
 - Accesos para el equipo según plan: 5 (Pocket), 10 (Lite), 15 (Full) o 20 (Ultra).
-- Uso real (octubre 2026): más de 50 academias activas en Perú y México, más de 7,700 alumnos gestionados y más de 78 mil asistencias registradas en 2026.
+- Uso real (diciembre 2026): más de 50 academias activas en Perú y México, más de 7,800 alumnos gestionados y más de 100 mil asistencias registradas en 2026.
 - Multi-sede: cada sede adicional es independiente y se paga según su tamaño, desde S/30 al mes.
 - Desde Flow Lite: tienda online (los clientes ven los productos por un link y separan su pedido; el pago lo coordina el negocio) y agenda de reservas (cada clase con cupos que los alumnos separan).
 - Portal del alumno con la marca del negocio (asistencia, plan y pase de acceso con QR).
@@ -139,7 +189,7 @@ Si un negocio cobra una cuota periódica y necesita saber quién pagó, quién a
 - Precios segmentados por número de alumnos activos.
 - Ciclos: mensual, trimestral (descuento) y anual (mayor descuento).
 - ${trialLine}
-- Los precios de esta guía están en USD. El sitio muestra la moneda local (PEN en Perú, MXN en México) según el país del visitante; en otros países se cobra en USD.
+${pricesNote}
 - ${payLine} Con tarjeta no hay cargos extra.
 
 ## Diferenciales frente a otras soluciones
@@ -153,7 +203,9 @@ Si un negocio cobra una cuota periódica y necesita saber quién pagó, quién a
 - **Soporte cercano y personalizado:** acceso directo a promotores/vendedores del equipo FlowPass, sin ticketing frío.
 
 ## Planes disponibles
-${plans.map(renderPlan).join("\n\n")}
+Cada plan incluye todo lo del plan anterior; sube el número de alumnos, accesos para el equipo, mensajes de WhatsApp y el nivel de soporte.
+
+${plans.map((p, i) => renderPlan(p, live, plans[i - 1])).join("\n\n")}
 
 ${renderWhatsappPacks()}
 

@@ -13,7 +13,9 @@ const AI_BOTS = [
   "OAI-SearchBot",    // SearchGPT
   // Anthropic
   "ClaudeBot",        // Entrenamiento de modelos Claude
-  "Claude-Web",       // Browsing en vivo desde Claude
+  "Claude-User",      // Browsing en vivo desde Claude
+  "Claude-SearchBot", // Búsqueda web de Claude
+  "Claude-Web",       // Identificador antiguo de browsing
   "anthropic-ai",     // Identificador histórico de Anthropic
   // Perplexity
   "PerplexityBot",    // Indexación para respuestas
