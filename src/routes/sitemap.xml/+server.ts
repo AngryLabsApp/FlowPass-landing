@@ -8,7 +8,6 @@ export const prerender = true;
 
 export const GET: RequestHandler = async () => {
   const base = siteConfig.url;
-  const currentDate = new Date().toISOString().split('T')[0];
 
   const pages = [
     { url: "", priority: "1.0", changefreq: "weekly" },
@@ -33,7 +32,6 @@ export const GET: RequestHandler = async () => {
         (p) => `
       <url>
         <loc>${base}${p.url}</loc>
-        <lastmod>${currentDate}</lastmod>
         <changefreq>${p.changefreq}</changefreq>
         <priority>${p.priority}</priority>
       </url>
