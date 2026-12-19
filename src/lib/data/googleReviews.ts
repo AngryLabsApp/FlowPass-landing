@@ -13,7 +13,7 @@ export const googleReviews: { author: string; business?: string; stars: number; 
   },
   {
     author: 'Joel Muñiz',
-    business: '🏐 Nokema · academia de vóley',
+    business: '🏐 Nekoma · academia de vóley',
     stars: 5,
     text: 'Excelente aplicacion, completa, atencion de primera y soporte todos los dias. Realmente recomendado.'
   },
