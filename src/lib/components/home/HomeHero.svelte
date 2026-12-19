@@ -38,7 +38,7 @@
         </span>
         <span class="l3" aria-hidden="true">nunca fue tan fácil.</span>
       </h1>
-      <p class="sub">Cobros, asistencia y recordatorios por WhatsApp. <strong>FlowPass lo hace por ti.</strong></p>
+      <p class="sub">Cobros, asistencia, recordatorios por WhatsApp y mucho más, con <span class="ia">inteligencia artificial</span>. <strong>FlowPass lo hace por ti.</strong></p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
@@ -174,6 +174,7 @@
   @media (prefers-reduced-motion: reduce) { .rot > span { transition: none; } }
   .sub { margin-top: 18px; font-size: 18px; max-width: 46ch; color: rgba(255, 255, 255, 0.86); }
   .sub strong { color: #fff; font-weight: 700; white-space: nowrap; }
+  .sub .ia { color: #01f59e; font-weight: 600; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .trust { margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
   /* Sutil a propósito: no compite con los dos botones. */
