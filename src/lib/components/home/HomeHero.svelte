@@ -7,13 +7,14 @@
   import MetaBadge from '$lib/components/MetaBadge.svelte';
   import { onMount } from 'svelte';
 
-  // El rubro del titular va rotando: cada visitante ve el suyo. Arranca en "negocio" (sirve para todos)
-  // y pasa por las disciplinas con clientes reales. Solo disciplinas con clientes reales. Cada una debe entrar en una línea a 360 px.
-  const rubros = ['negocio', 'dojo', 'academia de baile', 'escuela de idiomas', 'escuela de fútbol', 'academia de vóley', 'escuela de música', 'club de natación', 'gimnasio de box', 'academia de básquet', 'escuela de patinaje', 'centro fitness'];
+  // El rubro del titular va rotando: cada visitante ve el suyo. Pasa por las disciplinas con clientes reales
+  // y cierra en "negocio" (sirve para todos). Solo disciplinas con clientes reales. Cada una debe entrar en una línea a 360 px.
+  const rubros = ['academia de baile', 'dojo', 'escuela de fútbol', 'escuela de música', 'academia de vóley', 'escuela de idiomas', 'club de natación', 'gimnasio de box', 'academia de básquet', 'escuela de patinaje', 'centro fitness', 'negocio'];
   let idx = $state(0);
 
   onMount(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Sin animaciones: se queda en "negocio", que sirve para todos.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { idx = rubros.length - 1; return; }
     const t = setInterval(() => { if (!document.hidden) idx = (idx + 1) % rubros.length; }, 2200);
     return () => clearInterval(t);
   });
