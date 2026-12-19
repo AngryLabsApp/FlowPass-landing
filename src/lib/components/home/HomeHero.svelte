@@ -5,6 +5,18 @@
   import PlayIcon from '$lib/components/PlayIcon.svelte';
   import PlayBadge from '$lib/components/PlayBadge.svelte';
   import MetaBadge from '$lib/components/MetaBadge.svelte';
+  import { onMount } from 'svelte';
+
+  // El rubro del titular va rotando: cada visitante ve el suyo. Arranca en "negocio" (sirve para todos)
+  // y pasa por las disciplinas con clientes reales. Máx. ~17 caracteres para que no salte de línea en celular.
+  const rubros = ['negocio', 'academia de baile', 'escuela de fútbol', 'gimnasio', 'escuela de música', 'academia de vóley', 'club de natación'];
+  let idx = $state(0);
+
+  onMount(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => { if (!document.hidden) idx = (idx + 1) % rubros.length; }, 2200);
+    return () => clearInterval(t);
+  });
 </script>
 
 <svelte:head>
@@ -17,9 +29,18 @@
   <div class="hero-photo" style={`--photo:url(${heroPhoto})`}>
     <div class="media" role="img" aria-label="Dueña de un estudio de danza haciendo las cuentas del mes a mano, de noche, en su casa"></div>
     <div class="copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias, gimnasios y estudios de Latinoamérica</p>
-      <h1>Tú enfócate en tu negocio. <span>Nosotros, en la operación.</span></h1>
-      <p class="sub">Cobrar, recordar, anotar y emitir comprobantes. Cada mes, lo mismo. FlowPass lo hace por ti.</p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Para academias de todas las disciplinas en Latinoamérica</p>
+      <h1>
+        <span class="sr-only">Tu negocio en orden. Tus noches, libres.</span>
+        <span class="l1" aria-hidden="true">Tu
+          <span class="rot">
+            {#each rubros as r, i (r)}<span class:on={i === idx}>{r}</span>{/each}
+          </span>
+        </span>
+        <span class="l2" aria-hidden="true">en orden.</span>
+        <span class="l3" aria-hidden="true">Tus noches, libres.</span>
+      </h1>
+      <p class="sub">Cobros, asistencia y recordatorios por WhatsApp. FlowPass lo hace por ti.</p>
       <div class="ctas">
         <a class="btn pill-green" href="/agenda" onclick={() => trackAgendaClick('hero')}>
           Agenda 15 minutos
@@ -132,7 +153,26 @@
     box-shadow: 0 2px 8px rgba(1, 245, 158, 0.55);
   }
   h1 { font-size: clamp(30px, 5.6vw, 76px); margin-top: 16px; color: #fff; }
-  h1 span { display: block; color: #01f59e; }
+  h1 > span { display: block; }
+  .l3 { color: #01f59e; }
+  /* Rubro rotando: todas las palabras en la misma celda (el ancho no salta); entra la activa. */
+  .rot { display: inline-grid; vertical-align: bottom; }
+  .rot > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: #01f59e;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  }
+  .rot > span.on { opacity: 1; transform: none; filter: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .rot > span { transition: none; } }
   .sub { margin-top: 18px; font-size: 18px; max-width: 46ch; color: rgba(255, 255, 255, 0.86); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .trust { margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
