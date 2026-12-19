@@ -200,7 +200,7 @@ ${pricesNote}
 - **Flowy — asistente de IA propio (beta):** analiza los datos del negocio (asistencia, cobros, membresías) y responde preguntas en lenguaje natural para el dueño.
 - **Multi-sede flexible:** cada sede adicional paga según su propio tamaño (desde S/30), no según el plan de la sede principal.
 - **Portal del alumno con tu marca:** el alumno entra con su número por un link de WhatsApp desde la web, o usa la app Android.
-- **Soporte cercano y personalizado:** acceso directo a promotores/vendedores del equipo FlowPass, sin ticketing frío.
+- **Soporte cercano y personalizado:** se habla directo con el equipo FlowPass por WhatsApp, sin ticketing frío.
 
 ## Planes disponibles
 Cada plan incluye todo lo del plan anterior; sube el número de alumnos, accesos para el equipo, mensajes de WhatsApp y el nivel de soporte.

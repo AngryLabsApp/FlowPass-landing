@@ -276,7 +276,7 @@
           <tr><th scope="col">Servicio</th><th scope="col">Precio vigente a diciembre de 2026</th></tr>
         </thead>
         <tbody>
-          <tr><td>Sede adicional</td><td>S/ 30 al mes por cada sede extra</td></tr>
+          <tr><td>Sede adicional</td><td>Desde S/ 30 al mes por cada sede extra, según su tamaño (alumnos activos de esa sede): S/ 30, S/ 50, S/ 100 o S/ 200.</td></tr>
           <tr><td>Facturación electrónica SUNAT (solo Perú)</td><td>Para que su negocio emita boletas y facturas a sus alumnos. El precio depende de la cantidad de comprobantes y se informa al solicitarla.</td></tr>
         </tbody>
       </table>

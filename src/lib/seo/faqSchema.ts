@@ -84,7 +84,7 @@ export const faqMainEntity = [
     "name": "¿Qué soporte ofrece FlowPass?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "En FlowPass nos diferenciamos por nuestro soporte cercano y personalizado. Cuando trabajas con nosotros, tienes acceso directo a nuestros promotores/vendedores ante cualquier incidencia o duda. No eres un número más, somos un equipo que te acompaña en la digitalización de tu academia."
+      "text": "En FlowPass nos diferenciamos por nuestro soporte cercano y personalizado. Cuando trabajas con nosotros, hablas directo con nuestro equipo por WhatsApp ante cualquier incidencia o duda. No eres un número más, somos un equipo que te acompaña en la digitalización de tu academia."
     }
   }
 ];
