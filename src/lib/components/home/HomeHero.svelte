@@ -152,8 +152,10 @@
     background: #01f59e;
     box-shadow: 0 2px 8px rgba(1, 245, 158, 0.55);
   }
-  h1 { font-size: clamp(30px, 5.6vw, 76px); margin-top: 16px; color: #fff; }
+  h1 { font-size: clamp(30px, 4.6vw, 66px); margin-top: 16px; color: #fff; }
   h1 > span { display: block; }
+  /* "Tu" y el rubro siempre en la misma línea. */
+  .l1 { white-space: nowrap; }
   .l3 { color: #01f59e; }
   /* Rubro rotando: todas las palabras en la misma celda (el ancho no salta); entra la activa. */
   .rot { display: inline-grid; vertical-align: bottom; }
