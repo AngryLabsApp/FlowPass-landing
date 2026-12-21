@@ -3,11 +3,16 @@
   import { onMount } from 'svelte';
   import { ArrowDownTray, XMark } from 'svelte-heros-v2';
   import { pwaInstall } from './usePwaInstall.svelte';
-  import { trackPwaInstallClick, trackPwaInstalled, trackPlayStoreClick } from '$lib/tracking/track';
+  import { trackPwaInstallClick, trackPwaInstalled, trackPlayStoreClick, trackAppStoreClick } from '$lib/tracking/track';
   import { siteConfig } from '$lib/config/site';
 
-  // Android tiene su propia key: quien cerró el de acceso directo igual ve una vez el de la app.
-  const storageKey = () => (pwaInstall.isAndroid ? 'fp-play-toast-dismissed' : 'fp-install-toast-dismissed');
+  // Android e iPhone tienen su propia key: quien cerró el de acceso directo igual ve una vez el de la app.
+  const storageKey = () =>
+    pwaInstall.isAndroid
+      ? 'fp-play-toast-dismissed'
+      : pwaInstall.isAppleMobile
+        ? 'fp-appstore-toast-dismissed'
+        : 'fp-install-toast-dismissed';
   const DELAY_MS = 3_000;
   const EXIT_MS = 750;
 
@@ -53,8 +58,8 @@
   let show = $derived(
     elapsed &&
       !dismissed &&
-      // Android: app nativa (también si ya tiene el acceso directo). Resto: acceso directo.
-      (pwaInstall.isAndroid ||
+      // Android / iPhone: app nativa (también si ya tiene el acceso directo). Resto: acceso directo.
+      (pwaInstall.hasNativeApp ||
         (!pwaInstall.isStandalone && (pwaInstall.deferred !== null || pwaInstall.isIOS)))
   );
 </script>
@@ -66,7 +71,7 @@
   >
     <div
       role="dialog"
-      aria-label={pwaInstall.isAndroid ? 'Descargar la app de FlowPass' : 'Instalar FlowPass como app'}
+      aria-label={pwaInstall.hasNativeApp ? 'Descargar la app de FlowPass' : 'Instalar FlowPass como app'}
       class="ml-auto max-w-[340px] sm:max-w-sm pointer-events-auto relative
              rounded-xl sm:rounded-2xl border border-brand/25
              bg-[#0f0f14]/90 backdrop-blur-md
@@ -95,10 +100,14 @@
 
         <div class="flex-1 min-w-0">
           <p class="text-xs sm:text-sm font-semibold text-white leading-tight">
-            {pwaInstall.isAndroid ? 'Descarga la app de FlowPass' : 'Crea un acceso directo'}
+            {pwaInstall.hasNativeApp ? 'Descarga la app de FlowPass' : 'Crea un acceso directo'}
           </p>
           <p class="mt-0.5 text-[11px] sm:text-xs text-neutral-400 leading-snug">
-            {pwaInstall.isAndroid ? 'Gratis en Google Play.' : 'Quedará en tu inicio. Sin descargas.'}
+            {pwaInstall.isAndroid
+              ? 'Gratis en Google Play.'
+              : pwaInstall.isAppleMobile
+                ? 'Gratis en el App Store.'
+                : 'Quedará en tu inicio. Sin descargas.'}
           </p>
 
           <div class="mt-2.5 sm:mt-3 flex items-center gap-1.5 sm:gap-2">
@@ -108,6 +117,17 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick={() => trackPlayStoreClick('toast')}
+                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-brand text-[#09090f]
+                       hover:shadow-[0_0_18px_rgba(1,245,158,0.4)] transition-all duration-200"
+              >
+                Descargar
+              </a>
+            {:else if pwaInstall.isAppleMobile}
+              <a
+                href={siteConfig.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick={() => trackAppStoreClick('toast')}
                 class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-brand text-[#09090f]
                        hover:shadow-[0_0_18px_rgba(1,245,158,0.4)] transition-all duration-200"
               >

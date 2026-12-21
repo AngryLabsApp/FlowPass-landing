@@ -4,6 +4,7 @@
   import instagramIcon from "$lib/assets/icons/instagram-icon.svg";
   import { siteConfig } from "$lib/config/site";
   import PlayBadge from "$lib/components/PlayBadge.svelte";
+  import AppStoreBadge from "$lib/components/AppStoreBadge.svelte";
   import MetaBadge from "$lib/components/MetaBadge.svelte";
   import { disciplinas } from "$lib/data/disciplinas";
 
@@ -32,6 +33,7 @@
         </p>
         <div class="footer-badges">
           <PlayBadge source="footer" />
+          <AppStoreBadge source="footer" />
           <MetaBadge class="footer-meta" />
         </div>
       </div>

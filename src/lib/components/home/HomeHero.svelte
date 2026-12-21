@@ -1,9 +1,11 @@
 <script lang="ts">
   import heroPhoto from '$lib/assets/images/home/hero.webp';
-  import { trackAgendaClick, trackPlayStoreClick } from '$lib/tracking/track';
+  import { trackAgendaClick, trackPlayStoreClick, trackAppStoreClick } from '$lib/tracking/track';
   import { siteConfig } from '$lib/config/site';
   import PlayIcon from '$lib/components/PlayIcon.svelte';
   import PlayBadge from '$lib/components/PlayBadge.svelte';
+  import AppleIcon from '$lib/components/AppleIcon.svelte';
+  import AppStoreBadge from '$lib/components/AppStoreBadge.svelte';
   import MetaBadge from '$lib/components/MetaBadge.svelte';
   import { onMount } from 'svelte';
 
@@ -60,10 +62,25 @@
         <span aria-hidden="true">·</span>
         <a href={siteConfig.playStoreAlumnos} target="_blank" rel="noopener noreferrer" onclick={() => trackPlayStoreClick('hero_alumnos')}>para tus alumnos</a>
       </p>
+      <p class="play play-ios">
+        <AppleIcon size={13} />
+        <span>Apps en App Store:</span>
+        <a href={siteConfig.appStore} target="_blank" rel="noopener noreferrer" onclick={() => trackAppStoreClick('hero')}>para tu academia</a>
+        <span aria-hidden="true">·</span>
+        <a href={siteConfig.appStoreAlumnos} target="_blank" rel="noopener noreferrer" onclick={() => trackAppStoreClick('hero_alumnos')}>para tus alumnos</a>
+      </p>
       <!-- Celular: badge oficial + link chico a la app de alumnos (la línea de arriba se partía). -->
       <div class="play-cel">
-        <PlayBadge source="hero" small />
-        <a href={siteConfig.playStoreAlumnos} target="_blank" rel="noopener noreferrer" onclick={() => trackPlayStoreClick('hero_alumnos')}>¿Eres alumno? <u>App de alumnos</u></a>
+        <div class="play-cel-badges">
+          <PlayBadge source="hero" small />
+          <AppStoreBadge source="hero" small />
+        </div>
+        <p class="play-cel-alumnos">
+          ¿Eres alumno? App de alumnos:
+          <a href={siteConfig.playStoreAlumnos} target="_blank" rel="noopener noreferrer" onclick={() => trackPlayStoreClick('hero_alumnos')}><u>Android</u></a>
+          <span aria-hidden="true">·</span>
+          <a href={siteConfig.appStoreAlumnos} target="_blank" rel="noopener noreferrer" onclick={() => trackAppStoreClick('hero_alumnos')}><u>iPhone</u></a>
+        </p>
       </div>
     </div>
   </div>
@@ -183,6 +200,8 @@
   .play a { padding: 4px 0; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
   .play a:hover { text-decoration-color: #01f59e; }
   .play a:focus-visible { outline: 2px solid #01f59e; outline-offset: 3px; border-radius: 4px; }
+  .play-ios { margin-top: 2px; }
+  .play-ios :global(svg) { color: #fff; }
   /* Celular: foto arriba, texto abajo sobre negro (la foto no queda tapada). */
   @media (max-width: 560px) {
     .hero { padding-top: 84px; }
@@ -210,8 +229,10 @@
     .trust { font-size: 10.5px; margin-top: 14px; white-space: nowrap; }
     .play { display: none; }
     .play-cel { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px; }
-    .play-cel > a { padding: 4px 0; font-size: 12px; color: rgba(255, 255, 255, 0.7); text-decoration: none; }
+    .play-cel-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .play-cel-alumnos { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+    .play-cel-alumnos a { padding: 4px 0; color: inherit; text-decoration: none; }
     .play-cel u { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
-    .play-cel > a:focus-visible { outline: 2px solid #01f59e; outline-offset: 2px; border-radius: 4px; }
+    .play-cel-alumnos a:focus-visible { outline: 2px solid #01f59e; outline-offset: 2px; border-radius: 4px; }
   }
 </style>

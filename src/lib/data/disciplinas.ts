@@ -119,7 +119,7 @@ export const disciplinas: Disciplina[] = [
       { q: '¿Una alumna puede tener dos planes a la vez?', a: 'Sí, por ejemplo ballet y contemporáneo. Cada plan lleva su fecha y sus clases.' },
       { q: '¿Mis alumnas tienen dónde ver su plan?', a: 'Sí. Cada una tiene su portal, con tu marca, para ver su plan y marcar asistencia.' },
       { q: '¿Sirve para ballet, salsa, urbano y otros estilos?', a: 'Sí. FlowPass no depende del estilo: creas un grupo por cada clase y nivel, con su horario, su lista y sus planes. Lo usan academias de danza, ballet, salsa, urbano y folklore.' },
-      { q: '¿Cómo marcan asistencia mis alumnas?', a: 'Con su pase QR desde la web o la app Android, o la registras tú desde el panel. Cada asistencia queda guardada y, si su plan es por paquete, se descuenta sola.' }
+      { q: '¿Cómo marcan asistencia mis alumnas?', a: 'Con su pase QR desde la web o la app (Android o iPhone), o la registras tú desde el panel. Cada asistencia queda guardada y, si su plan es por paquete, se descuenta sola.' }
     ],
     keywords: 'software academia de baile, sistema para academia de danza, app escuela de ballet',
     seoTitle: 'Software para academias de baile y danza | FlowPass',

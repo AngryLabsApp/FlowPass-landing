@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { ArrowDownTray } from 'svelte-heros-v2';
   import { pwaInstall } from './usePwaInstall.svelte';
-  import { trackPwaInstallClick, trackPwaInstalled, trackPlayStoreClick } from '$lib/tracking/track';
+  import { trackPwaInstallClick, trackPwaInstalled, trackPlayStoreClick, trackAppStoreClick } from '$lib/tracking/track';
   import { siteConfig } from '$lib/config/site';
 
   interface Props {
@@ -51,9 +51,9 @@
   <ArrowDownTray class="w-4 h-4 flex-shrink-0" />
   <span class="whitespace-nowrap">
     {#if variant === 'strip'}
-      {pwaInstall.isAndroid ? 'Descarga la app de FlowPass' : 'Instala FlowPass como app: crea un acceso directo'}
+      {pwaInstall.hasNativeApp ? 'Descarga la app de FlowPass' : 'Instala FlowPass como app: crea un acceso directo'}
     {:else}
-      {pwaInstall.isAndroid ? 'Descarga la app' : 'Crear acceso directo'}
+      {pwaInstall.hasNativeApp ? 'Descarga la app' : 'Crear acceso directo'}
     {/if}
   </span>
   {#if variant === 'strip'}
@@ -80,6 +80,20 @@
       aria-label="Descargar la app de FlowPass en Google Play"
       onclick={() => {
         trackPlayStoreClick(`navbar_${variant}`);
+        onInstall?.();
+      }}
+      class={classes}
+    >
+      {@render content()}
+    </a>
+  {:else if pwaInstall.isAppleMobile}
+    <a
+      href={siteConfig.appStore}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Descargar la app de FlowPass en el App Store"
+      onclick={() => {
+        trackAppStoreClick(`navbar_${variant}`);
         onInstall?.();
       }}
       class={classes}

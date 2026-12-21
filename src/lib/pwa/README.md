@@ -2,7 +2,9 @@
 
 Toda la UI y lógica del "instalar como PWA" vive aquí. Es temporal hasta lanzar la app nativa de FlowPass.
 
-**Android (2026-11-09):** ya hay app nativa (`siteConfig.playStore`). En Android el botón del navbar dice "Descarga la app" y el aviso "Descarga la app de FlowPass": los dos llevan a Play Store (`trackPlayStoreClick`). iPhone y computadora siguen con el acceso directo. El footer tiene además el badge "Disponible en Google Play" para todos.
+**Android (2026-11-09):** ya hay app nativa (`siteConfig.playStore`). En Android el botón del navbar dice "Descarga la app" y el aviso "Descarga la app de FlowPass": los dos llevan a Play Store (`trackPlayStoreClick`). El footer tiene además el badge "Disponible en Google Play" para todos.
+
+**iPhone (2026-12-21):** ya hay app nativa (`siteConfig.appStore`). En iPhone/iPad (cualquier navegador) el botón y el aviso llevan al App Store (`trackAppStoreClick`), igual que en Android. Solo la computadora sigue con el acceso directo. El footer y la portada tienen también el badge "Descárgalo en el App Store".
 
 ## Contenido
 

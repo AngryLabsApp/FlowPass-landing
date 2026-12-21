@@ -59,6 +59,9 @@ export const siteConfig = {
   playStore: 'https://play.google.com/store/apps/details?id=com.flowpass.admin',
   // App del portal de alumnos (Android).
   playStoreAlumnos: 'https://play.google.com/store/apps/details?id=com.flowpass.students',
+  // Apps en el App Store (iPhone). Sin código de país: cada iPhone abre la tienda de su Apple ID.
+  appStore: 'https://apps.apple.com/app/flowpass-gestion-de-academias/id6848719495',
+  appStoreAlumnos: 'https://apps.apple.com/app/flowpass-portal-de-alumnos/id6848721000',
   foundingYear: 2025,
   foundingDateISO: '2025-09',        // fecha de fundación (mes/año)
   commercialLaunchISO: '2025-11-01', // lanzamiento comercial público

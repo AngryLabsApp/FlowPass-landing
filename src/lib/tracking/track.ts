@@ -200,6 +200,15 @@ export function trackPlayStoreClick(source: string) {
 }
 
 /**
+ * Clic en "Descarga la app" / badge del App Store (app nativa iPhone).
+ *
+ * Aparece en Meta como `AppStoreClick` (custom), en GA4 como `app_store_click`.
+ */
+export function trackAppStoreClick(source: string) {
+  fire(null, 'AppStoreClick', 'app_store_click', { source });
+}
+
+/**
  * El form de captación `/te-llamamos` se envió con éxito.
  *
  * **Para comercial:** la persona llenó nombre, WhatsApp, país, tipo

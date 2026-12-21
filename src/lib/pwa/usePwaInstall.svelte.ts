@@ -14,12 +14,19 @@ class PwaInstallState {
   isIOS = $state(false);
   /** Android: en vez de acceso directo se ofrece la app nativa de Play Store. */
   isAndroid = $state(false);
+  /** iPhone/iPad (cualquier navegador): se ofrece la app nativa del App Store. */
+  isAppleMobile = $state(false);
 
   private initialized = false;
 
-  /** Hay algo que ofrecer: app de Play Store (Android) o acceso directo (prompt del navegador / iOS). */
+  /** Hay app nativa para este celular (Play Store en Android, App Store en iPhone/iPad). */
+  get hasNativeApp() {
+    return this.isAndroid || this.isAppleMobile;
+  }
+
+  /** Hay algo que ofrecer: app nativa (Android / iPhone) o acceso directo (prompt del navegador). */
   get canOffer() {
-    return this.isAndroid || (!this.isStandalone && (this.deferred !== null || this.isIOS));
+    return this.hasNativeApp || (!this.isStandalone && (this.deferred !== null || this.isIOS));
   }
 
   init() {
@@ -37,6 +44,8 @@ class PwaInstallState {
       !/crios|fxios/i.test(navigator.userAgent);
 
     this.isAndroid = /android/i.test(navigator.userAgent);
+
+    this.isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
