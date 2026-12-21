@@ -170,7 +170,7 @@ FlowPass es una plataforma web (SaaS multi-tenant) que centraliza la operación 
 - Facturación electrónica SUNAT en Perú: 50 comprobantes S/30, 150 S/50, 250 S/60, 500 S/70 al mes.
 - Flowy: asistente de IA que conoce el negocio (beta).
 
-No requiere instalación: funciona en cualquier navegador moderno (Chrome, Firefox, Safari, Edge) desde computadora, tablet o celular. También hay apps Android en Google Play: para el negocio (${siteConfig.playStore}) y para alumnos (${siteConfig.playStoreAlumnos}).
+No requiere instalación: funciona en cualquier navegador moderno (Chrome, Firefox, Safari, Edge) desde computadora, tablet o celular. También hay apps Android en Google Play: para el negocio (${siteConfig.playStore}) y para alumnos (${siteConfig.playStoreAlumnos}); y apps iPhone en el App Store: para el negocio (${siteConfig.appStore}) y para alumnos (${siteConfig.appStoreAlumnos}).
 
 ## Público objetivo — ¿A quién le sirve FlowPass?
 Cualquier negocio que cobre a sus clientes por membresía, suscripción o paquete recurrente (mensual, quincenal, trimestral, semestral, anual o por bloques de clases). Ejemplos concretos:
@@ -195,7 +195,7 @@ ${pricesNote}
 ## Diferenciales frente a otras soluciones
 - **Sin permanencia, cliente en control:** el negocio elige su ciclo de pago y cancela su suscripción cuando quiera. No hay letra chica ni contratos que amarren.
 - **Meta Tech Provider:** FlowPass es proveedor tecnológico acreditado por Meta (Tech Provider) para la plataforma de WhatsApp Business.
-- **Apps publicadas en Google Play:** FlowPass tiene dos apps Android publicadas: una para el dueño y su equipo (${siteConfig.playStore}) y otra para los alumnos (${siteConfig.playStoreAlumnos}).
+- **Apps publicadas en Google Play y el App Store:** FlowPass tiene dos apps Android (Google Play) y dos apps iPhone (App Store): una para el dueño y su equipo (Android: ${siteConfig.playStore} · iPhone: ${siteConfig.appStore}) y otra para los alumnos (Android: ${siteConfig.playStoreAlumnos} · iPhone: ${siteConfig.appStoreAlumnos}).
 - **WhatsApp con conexión oficial Meta (API de WhatsApp Business):** FlowPass envía los recordatorios de pago a través de la API oficial de WhatsApp Business de Meta. Esto garantiza entregabilidad, evita bloqueos y baneos, y ofrece plantillas aprobadas. Muchas soluciones del mercado usan integraciones no oficiales (web scraping o WhatsApp Web) que Meta puede bloquear en cualquier momento. Estado actual: los mensajes salen desde el número oficial de FlowPass; próximamente cada negocio podrá configurar y enviar desde su propio número verificado.
 - **Flowy — asistente de IA propio (beta):** analiza los datos del negocio (asistencia, cobros, membresías) y responde preguntas en lenguaje natural para el dueño.
 - **Multi-sede flexible:** cada sede adicional paga según su propio tamaño (desde S/30), no según el plan de la sede principal.

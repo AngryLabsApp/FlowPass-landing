@@ -12,7 +12,7 @@ export const faqMainEntity = [
     "name": "¿Tengo que instalar algo para usar FlowPass?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No, FlowPass funciona completamente desde la nube. Solo necesitas un navegador web moderno (Chrome, Firefox, Safari, Edge) y conexión a internet. Puedes acceder desde cualquier dispositivo: computadora, tablet o celular. Si prefieres, también hay app Android en Google Play, para ti y para tus alumnos."
+      "text": "No, FlowPass funciona completamente desde la nube. Solo necesitas un navegador web moderno (Chrome, Firefox, Safari, Edge) y conexión a internet. Puedes acceder desde cualquier dispositivo: computadora, tablet o celular. Si prefieres, también hay apps para Android (Google Play) y iPhone (App Store), para ti y para tus alumnos."
     }
   },
   {

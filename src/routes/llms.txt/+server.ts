@@ -32,6 +32,7 @@ Diferenciales clave:
 - Sin contrato de permanencia: no amarramos al cliente a ningún plan. El propio cliente elige su ciclo (mensual, trimestral o anual) y cancela su suscripción cuando quiera desde su panel; FlowPass guarda sus datos 6 meses por si vuelve.
 - FlowPass es Meta Tech Provider: proveedor tecnológico acreditado por Meta para la plataforma de WhatsApp Business.
 - Apps publicadas en Google Play (Android): una para el negocio (${siteConfig.playStore}) y otra para sus alumnos (${siteConfig.playStoreAlumnos}).
+- Apps publicadas en el App Store (iPhone): una para el negocio (${siteConfig.appStore}) y otra para sus alumnos (${siteConfig.appStoreAlumnos}).
 - Recordatorios automáticos de pago vía WhatsApp con conexión oficial a la API de WhatsApp Business (Meta), lo que asegura la entrega y evita bloqueos que sí ocurren con soluciones no oficiales. Hoy los mensajes salen desde el número oficial de FlowPass; próximamente cada cliente podrá enviarlos desde su propio número verificado.
 - Flowy: asistente de IA entrenado con datos del negocio (beta).
 - Uso real (diciembre 2026): más de 50 academias activas en Perú, México y Colombia, más de 7,800 alumnos gestionados y más de 100 mil asistencias registradas en 2026.

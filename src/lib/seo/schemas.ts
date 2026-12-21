@@ -91,7 +91,9 @@ function organizationSchema() {
       siteConfig.social.tiktok,
       siteConfig.social.google,
       siteConfig.playStore,
-      siteConfig.playStoreAlumnos
+      siteConfig.playStoreAlumnos,
+      siteConfig.appStore,
+      siteConfig.appStoreAlumnos
     ]
   };
 }
@@ -165,15 +167,15 @@ function softwareApplicationSchema(currentDate: string) {
     name: siteConfig.name,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "MembershipManagementSoftware",
-    operatingSystem: "Web, Android",
+    operatingSystem: "Web, Android, iOS",
     description: homeSEO.description,
     url: siteConfig.url,
     logo: `${siteConfig.url}/web-app-manifest-512x512.png`,
     image: homeSEO.image,
     screenshot: `${siteConfig.url}/og-image.png`,
     softwareVersion: "1.0",
-    // App Android publicada en Google Play (la web sigue sin requerir instalación).
-    downloadUrl: siteConfig.playStore,
+    // Apps publicadas en Google Play y el App Store (la web sigue sin requerir instalación).
+    downloadUrl: [siteConfig.playStore, siteConfig.appStore],
     installUrl: siteConfig.url,
     featureList: [
       "Gestión de alumnos y clientes",
